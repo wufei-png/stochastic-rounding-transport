@@ -1,0 +1,135 @@
+\section{How a plateau appears in the limit}\label{sec:circle}
+
+In one dimension the prescribed mean fixes the constant of
+integration in the flow equation. Take \(M=\ell>0\),
+so that~\eqref{eq:rates} and~\eqref{eq:m} give
+\(\theta=(1-\exp(-\ell\tau))/2\) and \(m=\ell(1-2a)\theta/2\).
+Before smoothing, a fraction \(\theta\) of the fine mass lies
+half a period from the coarse phase. On the circle of length
+\(\ell\) define the periodic function
+\[
+ H_0(x)=
+ \begin{cases}
+ \theta/2,&0<x<\ell/2,\\
+ -\theta/2,&\ell/2<x<\ell ,
+ \end{cases}
+ \qquad H_c(x)=\E H_0(x+cg).
+\]
+Set \(H_0=0\) at its jumps and use length measure \(\rd x\).
+For discrete laws on the circle, Rabin et al.~\cite[Theorem~1 and (10)]{rabin}
+minimise the integral of the absolute cumulative difference over
+a free additive constant. A prescribed constant appears in the one-dimensional Haar
+problem of Gounder and Schmidt~\cite[Theorem~13, (49)]{exactclt}.
+
+\pagebreak[3]
+\begin{samepage}
+\begin{prop}
+For \(0\leq c<\infty\),\label{prop:circle}
+\begin{equation}\label{eq:circle}
+ L_1(c)=\int_0^\ell |m/\ell+H_c(x)|\sd x .
+\end{equation}
+If \(a\ne1/2\), the threshold \(c_*\) in~\eqref{eq:threshold} is the unique positive
+solution of
+\begin{equation}\label{eq:root}
+ \frac4\pi\sum_{j=0}^\infty\frac{{(-1)}^j}{2j+1}
+ \exp\bigl(-2\pi^2{(c_*/\ell)}^2{(2j+1)}^2\bigr)=|1-2a| .
+\end{equation}
+In particular \(c_*/\ell\) is independent of \(\tau\).
+For \(a=1/2\) the threshold is infinite.
+\end{prop}
+\end{samepage}
+
+\begin{proof}
+The distributional derivative of \(H_0\) is
+\(\theta(\delta_0-\delta_{\ell/2})=\alpha_0-\beta_0\).
+Gaussian smoothing commutes with differentiation, so \(H_c\)
+is a primitive of \(\alpha_c-\beta_c\) with integral zero. Since
+a distribution with zero derivative on the circle is constant,
+\((m/\ell+H_c)\rd x\) is the unique feasible flow in
+Proposition~\ref{prop:flow}. Its variation gives~\eqref{eq:circle}.
+
+Equality with \(|m|\) holds precisely when the flow has one sign.
+Shifting \(H_c\) by half a period changes its sign, so this condition
+is equivalent to
+\[
+ \|H_c\|_\infty\leq |m|/\ell=\tfrac12\theta|1-2a|.
+\]
+At \(c=0\) we take the essential supremum. The norm decreases strictly
+under any further positive Gaussian smoothing, since the kernel is
+strictly positive and the first Fourier coefficient is non-zero.
+It is continuous for \(c>0\), tends to \(\theta/2\) at zero by
+evaluation inside the positive half-period, and tends to zero at
+infinity by the Fourier series.
+
+To locate the maximum, start standard Brownian motion at
+\(x\in(0,\ell/2)\) and let \(T\) be its first exit time from that
+interval. On \(T\leq c^2\) the conditional expectation of
+\(H_0\) at time \(c^2\), given the path up to \(T\), is zero
+by odd symmetry about either endpoint and the strong Markov
+property. On \(T>c^2\) the value is \(\theta/2\). Hence
+\[
+ H_c(x)=(\theta/2)\Prb_x(T>c^2).
+\]
+For \(0<x<y\leq\ell/4\) couple the motions as \(x+B_t,y-B_t\)
+until they meet, then let them move together. Before meeting the
+second is above the first and their sum is at most \(\ell/2\).
+If the second exits before meeting, the first must already have
+exited or exit at the same time. Survival is therefore maximised
+at \(\ell/4\), using reflection about that point for the other half
+of the interval. The sine coefficients of \(H_0\) are
+\(2\theta/(\pi n)\) for positive odd \(n\), zero for even \(n\).
+Multiplication by \(\exp(-2\pi^2 c^2 n^2/\ell^2)\) and evaluation
+at \(\ell/4\) give~\eqref{eq:root}. The strict norm decrease proves
+the stated alternatives.
+\end{proof}
+
+\subsection{A sequence of strictly decreasing curves}\label{sec:table}
+
+Take \(a=1/4\), \(\ell=1\) and \(Nh=1/8\). For every \(N\)
+the left side of~\eqref{eq:margin} is \(3/32<1/4\). Thus
+\(c\mapsto W_{1,h}(ch)/h\) is strictly decreasing on each mesh
+by Proposition~\ref{prop:mesh}. Its limit reaches the mean bound
+at \(c_*\simeq0.217586\) by~\eqref{eq:root}. At \(c=0.22\)
+the excess over the mean is still about \(0.00055\) for \(N=16\)
+(Table~\ref{tab:scalar}).
+
+\begin{table}[htb]
+\caption{Normalised scalar distances \(W_{1,h}(ch)/h\) for \(a=1/4\),
+\(\ell=1\), \(Nh=1/8\). Mean denotes \(\E(F_N-C_N)/h\).
+The last row gives the limits at fixed \(c\).}\label{tab:scalar}
+\centering\small{}
+\begin{tabular}{rccccc}
+\toprule
+ \(N\)& Mean & \(c=0\)& \(c=0.20\)& \(c=0.22\)& \(c=0.30\)\\
+\midrule
+ 1&0.015625&0.031250&0.023396&0.022689&0.020307\\
+ 4&0.014908&0.029815&0.018228&0.017692&0.016744\\
+ 16&0.014742&0.029484&0.015848&0.015296&0.014817\\
+ \(\infty\)&0.014688&0.029376&0.015195&0.014688&0.014688\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each finite row we propagate the two laws from \(a\).
+At \(x\) the coarse bit has parameter \(x\), while the fine
+average takes the values \(0,1/2,1\) with respective probabilities
+\(1-x-h\ell a/2,\ h\ell/2,\ x-h\ell(1-a)/2\).
+Thus the coarse mean stays at \(a\), while the fine mean
+satisfies \(\E(F_{b+1}-a)=(1-h)\E(F_b-a)+h^2/8\).
+It follows that \(\E(F_N-C_N)/h=(1-{(1-h)}^N)/8\).
+
+Let \(D(x)\) be the coarse distribution function minus the fine
+one after smoothing both laws at scale \(ch\). The distance
+between two points is the length of the interval of thresholds
+separating them. A common quantile minimises the probability of
+separation at each \(x\), giving \(|D(x)|\). Integrating gives
+\(W_{1,h}(ch)\), whereas integrating \(D\) itself gives
+\(\E(F_N-C_N)\). Hence
+\[
+ \frac{W_{1,h}(ch)-\E(F_N-C_N)}{h}
+ =\frac{2}{h}\int_{\R}{[-D(x)]}_+\sd x .
+\]
+The extreme atoms force \(D\) to take both signs however large
+\(c\) is. Yet for fixed \(c\geq c_*\) the limiting flow
+\(m/\ell+H_c\) is non-negative. The integral of the negative part of \(D\)
+is then \(o(h)\), though positive on every mesh.

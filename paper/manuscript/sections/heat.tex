@@ -1,0 +1,235 @@
+\section{Observation noise and the mean displacement}\label{sec:heat}
+
+\subsection{Contraction on the torus}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heat} and the infinite-scale part
+of Theorem~\ref{thm:limit}]
+For finite \(c_1,c_2\), couple the two noise levels on each
+marginal using the same \(g\). The triangle inequality and
+Theorem~\ref{thm:limit} give
+\(|L_p(c_2)-L_p(c_1)|\leq2\|g\|_p|c_2-c_1|\).
+
+Suppose \(c_2>c_1\) and put \(s={(c_2^2-c_1^2)}^{1/2}\).
+The wrapped Gaussian has a continuous positive density on the
+compact torus, so \(\varpi_\#G_s=\eta H+(1-\eta)\zeta\) for some
+\(0<\eta<1\) and a probability law \(\zeta\). The uniform part
+can be transported at the mean bound. Indeed, with probability
+\(\eta\) take \(U\) uniform, \(W=U+\varpi m\) and \(V=m\).
+With probability \(1-\eta\) use a near minimiser at \(c_1\), add
+the same independent phase of law \(\zeta\) to \(U,W\) and keep
+\(V\) unchanged. Both parts have mean displacement \(m\).
+The Gaussian convolution identity gives the required marginals
+\(\alpha_{c_2},\beta_{c_2}\). Taking the infimum gives the upper
+bound in~\eqref{eq:contraction} for any such \(\eta\), and Jensen's
+inequality gives the lower bound.
+
+The excess over \(|m|^p\) contracts by the same factor at each
+increment \(s^2\) of the variance. Iteration and monotonicity give
+\(L_p(c)\to |m|\) as \(c\to\infty\).
+If \(\sigma_h/h\to\infty\), then for each fixed \(C>0\) eventually
+\(\sigma_h\geq Ch\). Adding common Gaussian noise gives
+\(W_{p,h}(\sigma_h)\leq W_{p,h}(Ch)\). Divide by \(h\), take the
+upper limit in \(h\) and only then let \(C\to\infty\). The mean
+bound gives the matching lower limit.
+
+At finite \(c\) and \(p>1\), equality with \(|m|\) would force
+the minimiser in~\eqref{eq:lift} to have \(V=m\) almost surely
+by strict convexity. Then \(\beta_c\) would be a translate of
+\(\alpha_c\), contrary to~\eqref{eq:fourier}. When \(m=0\),
+positivity at finite \(c\) rules out equality for every \(p\).
+In each case strict decrease follows from~\eqref{eq:contraction}.
+\end{proof}
+
+
+\subsection{Strict decrease on an interior mesh}\label{sec:grid}
+
+For fixed Euclidean laws, Fathi et al.~\cite[Theorem~1.1]{fathi}
+characterise equality in the convolution inequality by translation
+for \(p>1\) and directional stochastic order for \(p=1\).
+Their full-support case assumes an absolutely continuous source,
+a kernel bounded below by a positive constant on the unit ball
+and optimal potentials before and after convolution. Here the
+unsmoothed laws are atomic. We use the masses at their extreme
+points to prove strictness, including when \(s_1=0\).
+
+\begin{prop}\label{prop:mesh}
+Let \(N\geq1\) and suppose that
+\begin{equation}\label{eq:margin}
+ Nh\max_{q\in{\{0,1\}}^d}\|M(q-a)\|_\infty
+ <\min_i\{a_i,1-a_i\},
+\end{equation}
+where the norm on the left is the maximum coordinate norm.
+For every \(0\leq s_1<s_2<\infty\),
+\[
+ W_{p,h}(s_1)>W_{p,h}(s_2)>|\E(F_N-C_N)|.
+\]
+\end{prop}
+
+\begin{proof}
+By induction,~\eqref{eq:margin} keeps all inputs in the open
+cell, including the intermediate fine states. Project by
+\(x\mapsto\mathbf{1}^\top M^{-1}(x-a)\), where \(\mathbf{1}\)
+is the vector of ones. In~\eqref{eq:counts} this projection sums
+the coordinates of \(K_b\) or \(K_b+D_b\) up to a common shift
+and scale.
+For both chains the maximum requires every reading to be zero
+and the minimum requires every reading to be one. Along either
+extreme path the chains coincide at block boundaries.
+For a block starting at \(x\) on the maximum path the coarse and fine
+probabilities of continuing are respectively
+\[
+ \prod_i(1-x_i),\qquad
+ \prod_i(1-x_i-h{[{(Ma)}_i]}_+/2).
+\]
+On the minimum path they are
+\(\prod_i x_i\) and
+\(\prod_i(x_i-h{[{(M(\mathbf{1}-a))}_i]}_+/2)\).
+The products are positive and in each comparison the fine product
+is strictly smaller. Indeed \(Mb\) has a positive entry for each
+strictly positive \(b\), since \(b^\top Mb>0\). Multiplying over
+blocks shows that the fine law is lighter at both extremes.
+
+The projected distribution function of the coarse chain minus
+that of the fine chain is positive near the lower extreme and
+negative near the upper extreme. These signs persist in the two
+tails after any finite Gaussian smoothing. The smallest atom
+dominates the left tail and the largest dominates the right
+survival probability, since the ratio of normal tails at \(t+b\)
+and \(t\) tends to zero for fixed \(b>0\) as \(t\to\infty\).
+
+An optimal coupling exists by tightness and lower semicontinuity.
+Equality with the mean bound would put all its displacements on
+one ray by equality in Jensen's inequality. Their projections would
+have one sign, contradicting the two tails.
+
+Now suppose the two distances are equal. Adding common independent Gaussian
+noise of variance \(s_2^2-s_1^2\) per coordinate to an optimal pair
+at \(s_1\) would give an optimal pair at \(s_2\). Full support of the
+noise puts every \((x,x+v)\) in the support of this plan whenever
+\(v\) belongs to the support of the displacement law.
+For two such displacements \(v,w\) take starting points \(0,(v-w)/2\).
+Exchanging endpoints gives two copies of \((v+w)/2\), so optimality
+requires \(|v|^p+|w|^p\leq 2|(v+w)/2|^p\). Indeed a strict saving
+persists in small neighbourhoods, where equal positive masses can
+exchange endpoints by independent sampling. Equality in convexity
+forces all non-zero displacements onto one ray, contradicting the tails.
+\end{proof}
+
+Without~\eqref{eq:margin}, strictness can fail. Take \(N=M=1\), \(a=1/2\)
+and \(h=6\) in one dimension. The two possible half-step states are
+\(-1\) and \(2\). The global rule then gives the pairs
+\((C_1,F_1)=(-5/2,7/2)\) and \((7/2,-5/2)\) with equal probabilities.
+Thus \(W_{p,h}(s)=0\) for all \(s\).
+
+For each fixed mesh the distance tends to the mean bound as
+\(s\to\infty\) by Chen and Niles-Weed~\cite[Corollary~2.4]{chen},
+since finite support gives all centred square-exponential moments.
+To apply this result when the mesh varies and \(\sigma_h/h\to\infty\),
+first separate the count from the discrepancy. Replacing
+\(D_N\) by \(Z'\) as in Section~\ref{sec:lattice} changes the
+normalised distance by \(o(1)\) uniformly in \(c_h\). Adding
+the same independent count bounds
+the remaining distance by \(W_p(G_{c_h},G_{c_h}*\Law(MZ'))\).
+Apply their result first to a bounded truncation of \(MZ'\) and zero,
+then remove the truncation in \(L^p\).
+
+\subsection{A flow criterion for equality}\label{sec:flow}
+
+For \(p=1\) a coupling attains the mean bound if all its non-zero
+displacements point in the same direction, even if their lengths
+differ. To test for equality without assuming that the infimum
+in~\eqref{eq:lift} is attained, we pass to flows.
+For a finite vector measure \(J\)
+on \(\T\) write \(|J|\) for its variation measure. With smooth
+periodic tests \(f\) we use the convention
+\[
+ \operatorname{div}J=\alpha-\beta
+ \quad\Longleftrightarrow\quad
+ \int_{\T}\nabla f\cdot\rd J=\int_{\T} f\sd(\beta-\alpha).
+\]
+Adding a constant vector times \(H\) changes \(J(\T)\) freely at fixed divergence.
+
+\begin{prop}\label{prop:flow}
+For any phase laws and any \(v\in\R^d\),
+\begin{equation}\label{eq:flow}
+ \mathcal C_1(\alpha,\beta;v)
+ =\min\{|J|(\T):\operatorname{div}J=\alpha-\beta,\ J(\T)=v\}.
+\end{equation}
+In particular, if \(m\ne0\) and \(e=m/|m|\), then at finite \(c\)
+\begin{equation}\label{eq:ray}
+ L_1(c)=|m|
+ \quad\Longleftrightarrow\quad
+ \exists\,\nu\geq0,\quad \nu(\T)=|m|,\quad
+ \partial_e\nu=\alpha_c-\beta_c .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For a feasible lift, project the straight segment of displacement
+\(V\) onto the torus. Its average flux \(J\) acts on continuous
+vector fields \(\psi\) by
+\[
+ \int_{\T}\psi\cdot\rd J
+ =\E\int_0^1\psi(U+\varpi(tV))\cdot V\sd t .
+\]
+Testing with constants and gradients gives the two constraints,
+and \(|J|(\T)\leq\E|V|\). In particular the flow problem is feasible.
+A bounded sequence in variation has a weak-star convergent subsequence
+on this compact metric space. Both constraints are closed and the
+variation is lower semicontinuous, so the minimum exists.
+
+Conversely, smooth a feasible \(J\) and both laws by the same
+wrapped Gaussian of standard deviation \(s>0\). Write \(j,\rho_0,\rho_1\)
+for their densities relative to \(H\). The divergence is
+\(\rho_0-\rho_1\), \(\int j\sd H=v\), and
+\(\int |j|\sd H\leq |J|(\T)\).
+Use the density interpolation of Santambrogio~\cite[Section~1.2]{santa},
+here with periodic boundary conditions. Set
+\[
+ \rho_t=(1-t)\rho_0+t\rho_1,\qquad b_t=j/\rho_t,\qquad 0\leq t\leq1.
+\]
+The densities are bounded away from zero, and
+\(\partial_t\rho_t+\operatorname{div}(\rho_t b_t)=0\).
+The smooth flow \(\dot X_t=b_t(X_t)\) starting with law
+\(\rho_0 H\) has law \(\rho_t H\) at time \(t\).
+Indeed, the continuity equation makes the product of
+\(\rho_t(X_t)\) and the Jacobian determinant constant along the flow.
+
+The two endpoints on the torus specify the displacement only
+modulo \(\Lambda\). To keep its mean, integrate the velocity on
+the Euclidean cover, setting
+\(V_s=\int_0^1 b_t(X_t)\sd t\). Then
+\[
+ \varpi V_s=X_1-X_0,\qquad
+ \E V_s=\int_0^1\int_{\T} b_t\rho_t\sd H\sd t=v,\qquad
+ \E|V_s|\leq\int_{\T}|j|\sd H.
+\]
+To undo smoothing, at \(X_0\) sample \((U,\xi)\) from the conditional
+law of independent \(U\sim\alpha\) and \(\xi\sim G_s\)
+given \(U+\varpi\xi=X_0\). At \(X_1\) do the same with
+\(W\sim\beta\) and \(\xi'\sim G_s\).
+Then \(V_s+\xi-\xi'\) projects to \(W-U\), has mean \(v\), and costs
+at most \(|J|(\T)+2s\E|g|\). Let \(s\downarrow0\) to obtain~\eqref{eq:flow}.
+
+Finally, when \(m\ne0\), \(e\cdot J(\T)=|J|(\T)=|m|\) forces the polar vector
+\(\rd J/\rd|J|\) to be \(e\) almost everywhere for \(|J|\).
+Thus a minimiser at equality has the form \(e\nu\).
+Conversely such a flow in~\eqref{eq:ray} attains the mean bound.
+\end{proof}
+
+Only the difference of the phase laws enters~\eqref{eq:flow}.
+Scaling the flow in both directions shows that whenever \(\beta'-\alpha'=t(\beta-\alpha)\)
+for probability laws and \(t>0\),
+\[
+ \mathcal C_1(\alpha',\beta';tv)=t\,\mathcal C_1(\alpha,\beta;v).
+\]
+For bounded phase densities, as at each \(c>0\), take \(\alpha'=H\)
+and \(\beta'=H+t(\beta-\alpha)\) with \(t\) small enough to give a
+strictly positive density. When the densities are trigonometric
+polynomials, the
+flux argument of Gounder and Schmidt~\cite[Sections~5 and~17, (28)]{vector}
+already applies to this Haar problem. The map \(2\pi M^{-1}\) from
+physical displacements to angles has full rank, so their divergence
+correction works on each non-zero Fourier mode. At \(c=0\) this
+change of initial law fails, since \(H+t(\beta_0-\alpha_0)\) has
+negative mass at zero.

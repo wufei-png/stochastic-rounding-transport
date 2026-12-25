@@ -1,0 +1,223 @@
+\section{Recovering both terminal laws}\label{sec:lattice}
+
+The coarse count spreads over the lattice as \(h\) decreases,
+while the correction \(MD_N\) has bounded moments. We first study
+the case of a correction, or mark, independent of the count.
+Theorem~\ref{thm:separate} will let us make the mark independent
+without moving the count.
+
+\subsection{Transport between two convolutions}
+
+In this subsection \(M\) need only be invertible. Let \(K_n\) be
+integer vectors with finite \(p\)th moments such that
+\begin{equation}\label{eq:flat}
+ d_n(j)=\tv(\Law(K_n+j),\Law(K_n))\longrightarrow0
+ \quad\text{for each } j\in\Z^d .
+\end{equation}
+Let \(A,B\) have fixed laws on \(\R^d\) with finite \(p\)th moments.
+The two laws to be coupled are
+\(\mu_n^A=\Law(MK_n)*\Law(A)\) and
+\(\mu_n^B=\Law(MK_n)*\Law(B)\).
+In each sum the count and its mark are independent. We impose
+no uniform moment bound on the counts.
+
+\begin{prop}\label{prop:lift}
+With \(\alpha=\Law(\varpi A)\), \(\beta=\Law(\varpi B)\) and
+\(v=\E B-\E A\), one has
+\begin{equation}\label{eq:integer}
+ \lim_{n\to\infty} W_p(\mu_n^A,\mu_n^B)
+ =\inf_{\E J=0}\|B-A-MJ\|_p
+ =\mathcal C_p(\alpha,\beta;v).
+\end{equation}
+The middle infimum runs over joint laws of \(A,B,J\) with the
+given mark marginals, \(J\in\Z^d\), \(\E J=0\) and finite cost.
+\end{prop}
+
+For quadratic cost on the standard torus, Gangbo and
+Tudorascu~\cite[Lemma~2.1]{gangbo} fix one Euclidean lift and
+optimise the other within its phase class. Here both lifts are
+prescribed. The variable \(J\) in~\eqref{eq:integer} specifies the
+difference of the counts. We must realise
+this difference while preserving the mark law at each count on both sides.
+
+\begin{proof}
+Take any coupling of the sums. Given each sum, sample its count
+and mark from their conditional law in the convolution. This gives
+pairs \((K_A,A)\) and \((K_B,B)\) with the required product laws.
+Since \(K_A,K_B\) both have law \(\Law(K_n)\), their difference
+\(J=K_A-K_B\) is centred. The displacement \(B-A-MJ\) gives the
+lower bound in~\eqref{eq:integer} for every \(n\).
+
+For any triple in the middle infimum, \(B-A-MJ\) has mean
+\(v\) and projects to \(\varpi B-\varpi A\). Conversely, given a
+feasible \((U,W,V)\) of finite cost in~\eqref{eq:lift}, sample
+\(A,B\) from their conditional laws
+given \(\varpi A=U\) and \(\varpi B=W\), respectively. Such kernels
+exist on these standard Borel spaces. Then \(M^{-1}(B-A-V)\) is
+integer valued, centred and in \(L^p\). This proves the second equality.
+
+For the upper bound, fix a triple \((A,B,J)\) in the middle
+problem. A cycle of integer steps allows us to move equal amounts
+of mass along all its edges without changing the mass at any vertex.
+Since \(J\) is integrable, centring is exactly the balance condition
+of Gabrielli and Valente~\cite[Definition~2.2 and Theorem~2.3]{gabrielli}.
+Their cycle decomposition expresses \(\Law(J)\) as a countable mixture of
+empirical step laws of finite cycles. Treat a
+zero step as a cycle of length one. In a cycle of weight \(w\) write
+\[
+ s_1=s_{r+1}=0,\qquad j_l=s_{l+1}-s_l,\qquad 1\leq l\leq r.
+\]
+Let \(p_n(k)=\Prb(K_n=k)\). For each \(z\in\Z^d\) and each label
+\(l\) put mass
+\begin{equation}\label{eq:reserve}
+ \frac wr\min_{1\leq i\leq r}p_n(z+s_i)
+ \quad\text{on the count pair}\quad
+ (K_A,K_B)=(z+s_{l+1},z+s_l).
+\end{equation}
+Attach the mark law \(\Law(A,B\mid J=j_l)\), giving displacement
+\(B-A-Mj_l\). The minimum in~\eqref{eq:reserve} is the analogue for
+counting measure of the periodic acceptance rule of Neklyudov and
+Welling~\cite[Proposition~2, (13)]{orbit}.
+
+At a given count \(k\) on the first side each label \(l\) has a
+unique translate, \(z=k-s_{l+1}\). The measure it uses on marks
+is bounded by
+\[
+ p_n(k)\frac wr\,\Law(A\mid J=j_l).
+\]
+Summing over labels and cycles gives the
+upper bound \(p_n(k)\Law(A)\), since the steps have law \(\Law(J)\).
+The corresponding bound on the other side is \(p_n(k)\Law(B)\).
+On each translated cycle the lists of counts on the two sides
+differ only by a cyclic permutation. Thus the residual mark measures
+at \(k\) have equal mass. Couple them arbitrarily there. This
+completes both product marginals, and the common count cancels
+from the residual displacements.
+
+By~\eqref{eq:flat} the unused fraction on each fixed cycle satisfies
+\[
+ 1-\sum_z\min_i p_n(z+s_i)
+ \leq \sum_i\sum_z{[p_n(z)-p_n(z+s_i)]}_+
+ =\sum_i d_n(s_i)\longrightarrow0 .
+\]
+Bounded convergence over the cycle weights makes the total
+residual mass tend to zero. The residual cost also tends to zero.
+Indeed, it is bounded by the integral of
+\(2^{p-1}(|A|^p+|B|^p)\) over the residual plan, whose mark
+marginals are dominated by the fixed laws of \(A\) and \(B\).
+Truncate each term and use integrability to control the tails.
+The cost on the cycles is at most \(\E|B-A-MJ|^p\), since each
+label uses at most its original weight. Taking the infimum over
+triples proves the upper bound.
+\end{proof}
+
+The product structure within each marginal is essential. Take
+\(M=1\), \(K_n\) uniform on \(\{-n,\ldots,n-1\}\), \(A=0\) and set
+\(B=1\) on \(K_n\geq0\), \(B=-1\) otherwise. The phases agree and
+\(\E B=0\), yet \(\E|K_n+B|-\E|K_n|=1\). The reverse triangle
+inequality gives \(W_1\geq1\), and keeping
+the count fixed gives \(W_p\leq1\) for every \(p\). Thus the distance
+is one despite~\eqref{eq:flat}.
+
+\subsection{Application to the terminal observations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit} for finite \(c\)]
+After the common translation and scaling in Section~\ref{sec:model}
+the observations have laws
+\[
+ \Law(MK_N+c_h g),\qquad \Law(MK_N+MD_N+c_h g'),\qquad
+ c_h=\sigma_h/h ,
+\]
+where \(g,g'\) are standard normals independent of the chains.
+Replacing \(c_h\) by \(c\) changes each law by at most \(|c_h-c|\|g\|_p\)
+in \(W_p\).
+
+Keep \(K_N\) fixed. Conditional on its value, maximally couple \(D_N\)
+with a mark \(Z'\) of law \(\Law(Z_\tau)\) independent of \(K_N\).
+The probability of a mismatch is
+\[
+ \epsilon_h=\tv\bigl(\Law(K_N,D_N),\Law(K_N)\otimes\Law(Z_\tau)\bigr)
+ =O(\sqrt h+|Nh-\tau|)
+\]
+by Theorem~\ref{thm:separate}, since the joint distance is the
+average of the conditional distances. For any fixed \(q>p\),
+Hölder's inequality gives
+\[
+ \|M(D_N-Z')\|_p
+ \leq \|M\|\,(\|D_N\|_q+\|Z_\tau\|_q)
+       \epsilon_h^{1/p-1/q}=o(1).
+\]
+Only the mark moves in this estimate. A small probability of
+mismatching the counts would give no such control on the cost.
+Nor can we expect a uniform estimate on the conditional laws of
+the marks. In Proposition~\ref{prop:sharp}
+at \(Nh=1/2\), \(K_N=0\) forces every coarse reading to be zero,
+so \(D_N\leq0\) on this event. Yet by symmetry and the parity formula
+there, \(\Prb(D_N>0)\to(1-\exp(-1/2))/4\).
+
+Apply Proposition~\ref{prop:lift} using~\eqref{eq:shift} with
+\(A=cg\), \(B=MZ'+cg'\) and \(g'\) independent of the mark.
+By Lemma~\ref{lem:jump} their mean difference is \(m\) and their phase
+laws are \(\alpha_c,\beta_c\). The triangle inequality now gives~\eqref{eq:limit}.
+
+For a measure \(\mu\) on \(\T\) put
+\(\widehat\mu(k)=\int\exp(-2\pi\ri\,\xi_k\cdot x)\sd\mu(x)\),
+where \(\xi_k=M^{-\top}k\), \(k\in\Z^d\). Independence of the parity
+bits yields
+\begin{equation}\label{eq:fourier}
+ \widehat\alpha_c(k)=\exp(-2\pi^2c^2|\xi_k|^2),\qquad
+ \widehat\beta_c(k)=\widehat\alpha_c(k)
+       \prod_{i:\,k_i\ {\rm odd}}(1-2\theta_i).
+\end{equation}
+At \(k=e_i\) the two coefficients have different positive moduli.
+Hence \(L_p(c)\geq W_{p,\T}(\alpha_c,\beta_c)>0\). Since a
+translation preserves moduli, it cannot take one law to the other.
+
+For \(p>1\), compact phases and bounded \(p\)th moments give tightness
+of a minimising sequence in~\eqref{eq:lift}. In a weak limit the mean
+is preserved by uniform integrability and the phase constraint by
+closedness. Lower semicontinuity gives attainment.
+\end{proof}
+
+At \(p=1\) a static minimiser can fail to exist for general phase
+data. Take \(M=I_2\), \(\alpha=\beta=\delta_0\) and
+\(v={(1,\sqrt2)}^\top\). With probability \(1/n\) take \(V\) to be
+a coordinatewise unbiased rounding of \(nv\) to adjacent integers,
+and otherwise take zero.
+The costs tend to \(|v|\). Equality would require a non-zero lattice
+point on the ray through \(v\). Section~\ref{sec:flow} gives an
+attained minimum over flows instead.
+
+\subsection{Quadratic cost and the initial phase}
+
+Put \(F(v)=\mathcal C_2{(\alpha,\beta;v)}^2\) and \(T_z u=u+\varpi z\).
+The function \(F\) is finite everywhere and convex by mixing
+plans. Taking its convex conjugate frees the mean. Completing
+the square, we may choose a representative nearest to \(z\)
+for each phase difference, giving
+\[
+ F^*(2z)=|z|^2-\inf\E|V-z|^2
+ =|z|^2-W_{2,\T}^2({(T_z)}_\#\alpha,\beta).
+\]
+Taking the biconjugate yields
+\begin{equation}\label{eq:quadratic}
+ F(v)=\max_{z\in\R^d}
+ \{2z\cdot v-|z|^2+W_{2,\T}^2({(T_z)}_\#\alpha,\beta)\}.
+\end{equation}
+The maximum exists since the torus term is continuous and bounded.
+On the standard torus this is the unit-time, zero-potential case of
+the action duality in Wolansky~\cite[Definitions~4.4, 4.6 and~4.7,
+Example~4.1 and Proposition~4.5]{wolansky}. In his notation
+\(F^*(2z)=2H_{0,1}(\alpha,\beta,z)\). The shift by \(+z\) acts
+on the initial law.
+
+If \(\alpha=H\), the torus term in~\eqref{eq:quadratic} is constant, giving
+\(F(v)=F(0)+|v|^2\) as in Gounder and
+Schmidt~\cite[(9)]{vector}. In our problem neither phase is uniform
+at finite \(c\), by~\eqref{eq:fourier}. The splitting can fail even
+in dimension one. For \(M=1\), \(c=0\) and \(\theta=\theta_1\),
+use zero at phase zero and mix the representatives \(\pm1/2\) at
+the other phase. All these representatives are shortest. Varying the mixing
+weights gives \(F(v)=\theta/4\) throughout
+\(|v|\leq\theta/2\), an interval containing the actual mean
+\(m=(1-2a)\theta/2\).

@@ -1,0 +1,15 @@
+Example 5.1 | 19 states, 7 classes, 49 generator entries and 7 costs
+Shared squared cost / h^2 (limit)   0.1099354135
+Optimal squared cost / h^2 (limit)  0.1036069036
+Full saving                        0.0063285098 (5.756571%)
+Saving from the displayed exchange 0.0023525532 (pi_v), pi_u = 0.0777378869
+
+Section 7.1 | all 20 numerical cells agree to six decimal places
+Scalar threshold c*                0.2175855689
+Excess at c = 0.22, N = 16         0.0005544702
+Excess at c = 0.22, limit          0
+
+Example 2.1 | mean constraint gap at least 19/256 - 51/1024 = 25/1024
+Proposition 3.1 | exact joint counts and lower bounds on 15 meshes
+Section 6.2 | h = 6 gives identical endpoint laws
+Section 8.2 | c = 0.21545262, peak ratio 0.73772932, tail bound 0.16936824

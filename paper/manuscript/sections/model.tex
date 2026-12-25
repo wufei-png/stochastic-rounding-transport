@@ -1,0 +1,234 @@
+\section{Terminal comparison}\label{sec:model}
+
+\subsection{One threshold per coordinate and block}
+
+Fix a real symmetric positive definite \(d\times d\) matrix \(M\)
+and \(a\in{(0,1)}^d\). The schemes store the state in \(\R^d\)
+and round only when reading it. For \(u\in{(0,1)}^d\) the rule on
+the entire grid is
+\[
+ Q_i(x,u)=\lceil x_i-u_i\rceil
+ =n+\ind_{\{u_i<f\}}\quad
+ (x_i=n+f,\ n\in\Z,\ 0\leq f<1).
+\]
+A fresh uniform threshold gives mean \(x_i\). The unrounded drift
+\(-M(x-a)\) has equilibrium \(a\), which we take as the common
+starting point \(C_0=F_0=a\). Let \(U_b\), \(b\geq0\), be independent
+uniform vectors on \({(0,1)}^d\). In block \(b\) the coarse and fine
+updates are
+\begin{align}
+ C_{b+1}&=C_b-hM\{Q(C_b,U_b)-a\},\label{eq:coarse}\\
+ F_{b+1/2}&=F_b-\tfrac h2 M\{Q(F_b,U_b)-a\},\notag\\
+ F_{b+1}&=F_{b+1/2}-\tfrac h2 M\{Q(F_{b+1/2},U_b)-a\}.\label{eq:fine}
+\end{align}
+Reuse of \(U_b\) in~\eqref{eq:fine} is part of the fine transition
+law. Using that same vector in~\eqref{eq:coarse} specifies the
+\emph{shared coupling}, denoted by the subscript \({\rm sh}\).
+
+For \(1\leq p<\infty\) write \(\|V\|_p={(\E|V|^p)}^{1/p}\), where
+\(|\cdot|\) is Euclidean length in the state space. The Wasserstein
+distance and its value for observations after \(N\) blocks are
+\[
+ W_p(\mu,\nu)=\inf_{X\sim\mu,\,Y\sim\nu}\|Y-X\|_p,
+ \qquad W_{p,h}(s)=W_p\bigl(\Law(C_N)*G_s,\Law(F_N)*G_s\bigr),
+\]
+where \(G_s=\Law(sg)\) for a standard normal vector \(g\) in \(\R^d\).
+Each error is independent of its own chain. We optimise over all
+couplings of the observed endpoints. Histories can be attached by
+conditioning on the observations, without any adaptedness requirement.
+Thus \(W_{p,h}{(s)}^p\) is the minimum expected cost for the loss
+\(|y-x|^p\).
+
+Unless a mesh is explicitly fixed, we take
+\begin{equation}\label{eq:regime}
+ h\downarrow0,\qquad N=N(h)\in\mathbb N,\qquad Nh\longrightarrow\tau\in(0,\infty),
+\end{equation}
+with \(d,M,a\) and \(1\leq p<\infty\) fixed.
+
+\subsection{Optimality of common random numbers}
+
+Under sharing let \(K_b\) be the negative sum of the first \(b\)
+coarse readings and put \(D_b=M^{-1}(F_b-C_b)/h\). Thus
+\begin{equation}\label{eq:counts}
+ C_b=a+hM(ba+K_b),\qquad F_b=C_b+hMD_b,\qquad
+ K_b\in\Z^d,\quad D_b\in\tfrac12\Z^d .
+\end{equation}
+In a block with readings \(Q_c,Q_f,Q_f'\), in the order
+of~\eqref{eq:coarse}--\eqref{eq:fine},
+\begin{equation}\label{eq:increment}
+ \Delta K=-Q_c,\qquad \Delta D=Q_c-(Q_f+Q_f')/2 .
+\end{equation}
+Write \(\Delta D=(Q_c-Q_f)+(Q_f-Q_f')/2\). In the unit cell
+the readings are bits. Only the second term can change the parity
+of \(2D\), and it does so wherever the fine reading reverses. Changing
+the coarse partner of a fine endpoint shifts its displacement by
+whole lattice steps and preserves this parity.
+
+\begin{thm}[Efficiency of sharing]\label{thm:gap}
+Under~\eqref{eq:regime} and without observation error, the excess cost of sharing satisfies
+\begin{equation}\label{eq:gap}
+ \lim_{h\downarrow0}
+ \frac{\E_{\rm sh}|F_N-C_N|^p-W_{p,h}{(0)}^p}{h^p}
+ =\E|MZ_\tau|^p-L_p{(0)}^p .
+\end{equation}
+Here \(Z\) is the jump process defined in Section~\ref{sec:kernel} and
+\(L_p\) is given in Theorem~\ref{thm:limit}.
+The limit is zero if \(M\) is diagonal in the rounding coordinates
+and strictly positive otherwise.
+\end{thm}
+
+Diagonalising \(M\) by a change of basis would also rotate the grid.
+The proof in Section~\ref{sec:efficiency} uses the joint law of
+\(K_N\) and \(D_N\) to locate pairs that admit an exchange.
+
+\subsection{The optimal distance at a given resolution}
+
+Take independent bits \(B_j\) with \(\Prb(B_j=1)=a_j\).
+Write \({[x]}_+=\max(x,0)\) and set
+\begin{align}
+ r_i&=\sum_{j\ne i}M_{ij}(B_j-a_j),\qquad
+ t_i^+={[M_{ii}(1-a_i)+r_i]}_+,\quad t_i^-={[M_{ii}a_i-r_i]}_+,\label{eq:windows}\\
+ \lambda_i&=\tfrac12\E(t_i^++t_i^-),\qquad
+ \gamma_i=\tfrac14\E(t_i^+-t_i^-).\label{eq:rates}
+\end{align}
+Start a fine block at \(a\) and condition on the first readings in
+the other coordinates. For small \(h\) the intervals of thresholds
+giving \(1\to0\) and \(0\to1\) in coordinate \(i\) have lengths
+\(ht_i^+/2\) and \(ht_i^-/2\). The two reversals contribute \(1/2\) and \(-1/2\)
+to \({(Q_f-Q_f')}_i/2\). Thus their rates add in \(\lambda_i\)
+and enter \(\gamma_i\) with opposite signs. Put
+\begin{equation}\label{eq:m}
+ \theta_i=\tfrac12(1-\exp(-2\tau\lambda_i)),\qquad
+ m=(I-\exp(-\tau M))\gamma .
+\end{equation}
+Let \(P\) have independent Bernoulli coordinates with parameters
+\(\theta_i\). Since \(t_i^++t_i^-\geq M_{ii}\), we have
+\(0<\theta_i<1/2\). As shown in Section~\ref{sec:chain}, \(P\) has
+the limiting law of \(2D_N\bmod 2\), and \(m\) is the limiting
+mean of \(MD_N\).
+
+Subtract \(a+hMNa\) from the endpoints in~\eqref{eq:counts} and
+measure lengths in units of \(h\). The coarse endpoint is now
+\(MK_N\) and the fine endpoint is \(MK_N+MD_N\).
+Write \(\varpi\) for projection onto \(\T=\R^d/\Lambda\), where
+\(\Lambda=M\Z^d\), and call \(\varpi x\) the phase of \(x\).
+The coarse phase is zero. Only the parity of \(2D_N\) enters the
+fine phase. At noise level \(c\) in these units the limiting phase
+laws are, for \(0\leq c<\infty\),
+\[
+ \alpha_c=\varpi_\#G_c,\qquad
+ \beta_c=\alpha_c*\Law(\varpi(MP/2)).
+\]
+A phase difference determines a displacement only up to a lattice
+vector. For phase laws \(\alpha,\beta\) and a prescribed Euclidean
+mean displacement \(v\), put
+\begin{equation}\label{eq:lift}
+ \mathcal C_p(\alpha,\beta;v)
+ =\inf\bigl\{\|V\|_p:\ U\sim\alpha,\ W\sim\beta,\
+             \varpi V=W-U,\ \E V=v\bigr\}.
+\end{equation}
+The infimum runs over joint laws of \((U,W,V)\). Given \(U,W\)
+one may randomise among representatives \(V\) of \(W-U\). Only
+the overall mean is prescribed. To realise any \(v\in\R^d\), start
+with a bounded representative \(V_0\) and add \(M\) times an
+unbiased integer rounding of \(M^{-1}(v-\E V_0)\).
+
+\begin{thm}[Terminal distance]\label{thm:limit}
+Under~\eqref{eq:regime}, \(h^{-1}\E(F_N-C_N)\to m\).
+If \(\sigma_h\geq0\) and \(\sigma_h/h\to c\in[0,\infty]\), then
+\begin{equation}\label{eq:limit}
+ \lim_{h\downarrow0} h^{-1}W_{p,h}(\sigma_h)=L_p(c),\qquad
+ L_p(c)=
+ \begin{cases}
+ \mathcal C_p(\alpha_c,\beta_c;m),&c<\infty,\\
+ |m|,&c=\infty .
+ \end{cases}
+\end{equation}
+For finite \(c\) the distance coefficient is positive.
+For \(p>1\) the infimum in~\eqref{eq:lift} is attained.
+\end{thm}
+
+Every coupling gives the same mean displacement and projects to a
+coupling of the phases. For the reverse bound, Section~\ref{sec:lattice}
+constructs couplings that recover both Euclidean marginals and
+approach the infimum in~\eqref{eq:lift}. Section~\ref{sec:heat} treats \(c=\infty\).
+
+\begin{thm}[Resolution]\label{thm:heat}
+The function \(L_p\) is continuous on \([0,\infty]\).
+For \(0\leq c_1<c_2<\infty\) put \(s={(c_2^2-c_1^2)}^{1/2}\).
+Let \(H\) be Haar probability on \(\T\). For any \(0<\eta<1\)
+with \(\varpi_\#G_s\geq\eta H\),
+\begin{equation}\label{eq:contraction}
+ 0\leq L_p{(c_2)}^p-|m|^p
+ \leq (1-\eta)\{L_p{(c_1)}^p-|m|^p\}.
+\end{equation}
+Such an \(\eta\) always exists. The distance decreases strictly until
+it reaches \(|m|\), and is constant thereafter. For \(p>1\) or \(m=0\)
+it decreases strictly at all finite scales.
+\end{thm}
+
+For \(p=1\) put
+\begin{equation}\label{eq:threshold}
+ c_*=\inf\{c\geq0:L_1(c)=|m|\},\qquad \inf\emptyset=\infty .
+\end{equation}
+Propositions~\ref{prop:circle} and~\ref{prop:criterion} show that
+\(c_*>0\) and determine when it is finite.
+
+If the simulations share the measurement error as well as the
+rounding thresholds, their observed difference is still \(F_N-C_N\).
+Thus, relative to perfect observation, the increase in the
+excess cost of sharing satisfies
+\[
+ \frac{W_{p,h}{(0)}^p-W_{p,h}{(\sigma_h)}^p}{h^p}
+ \longrightarrow L_p{(0)}^p-L_p{(c)}^p
+ \qquad(\sigma_h/h\to c).
+\]
+For every \(c>0\) the limit is positive, even for diagonal \(M\).
+For \(p=1\) it stays constant once \(c\) reaches a finite \(c_*\).
+
+\subsection{The role of the mean constraint}\label{sec:price}
+
+Denote the torus distance by
+\(d_{\T}(\varpi x,\varpi y)=\min_{j\in\Z^d}|y-x-Mj|\)
+and its Wasserstein distance by \(W_{p,\T}\).
+Dropping the mean constraint in~\eqref{eq:lift} gives \(W_{p,\T}\), since a shortest
+representative can be chosen measurably by settling ties in a fixed
+enumeration. Reflection preserves both \(\alpha_c\) and
+\(\beta_c\), as every half-lattice phase is its own negative.
+Averaging a shortest lift of an optimal phase coupling with its
+reflection gives mean zero. Hence the phase distance is exact
+when \(m=0\). At \(a=(1/2,\ldots,1/2)\), complementing the bits
+in~\eqref{eq:windows} interchanges \(t_i^+\) and \(t_i^-\) in law.
+This gives \(\gamma=0\) and, at zero noise,
+\[
+ L_p{(0)}^p=\E\min_{j\in\Z^d}|M(P/2-j)|^p.
+\]
+
+\begin{ex}\label{ex:price}
+Let
+\[
+ M=\begin{pmatrix}1&2\\2&5\end{pmatrix},\qquad
+ a={(1/4,1/4)}^\top,\qquad \tau=1/32.
+\]
+The integer matrix \(M\) is positive definite with determinant one,
+so \(\Lambda=\Z^2\). Since \(M-I\) has even entries, \(MP/2\) and
+\(P/2\) have the same phase and \(P/2\) is a shortest representative.
+For the other bit equal to zero and one,
+respectively, the pairs \((t_i^+,t_i^-)\) are
+\((1/4,3/4),(9/4,0)\) in row one and
+\((13/4,7/4),(21/4,0)\) in row two.
+Weighting by \(3/4,1/4\) gives
+\[
+ \lambda={(21,81)}^\top/32,\qquad
+ \gamma={(3,39)}^\top/64,\qquad M\gamma={(81,201)}^\top/64 .
+\]
+Since \(\|M\|\leq7\), \(|\gamma|<1\) and
+\(0\leq\exp(-x)-1+x\leq x^2/2\) for \(x\geq0\), spectral calculus gives
+\[
+ L_1(0)\geq |m|\geq m_2\geq 201\tau/64-49\tau^2/2=19/256.
+\]
+Yet \(W_{1,\T}(\alpha_0,\beta_0)=\E|P/2|\leq
+(\theta_1+\theta_2)/2\leq51/1024\).
+Thus omitting the mean constraint underestimates the coefficient
+of \(h\) by at least \(25/1024\).
+\end{ex}

@@ -1,0 +1,182 @@
+\section{When can a terminal exchange save cost?}\label{sec:efficiency}
+
+At zero noise we can change a displacement by a lattice vector
+by changing the coarse partner. To preserve both terminal laws,
+we exchange the fine endpoints of two pairs. Gounder and
+Schmidt~\cite[Section~13]{exactclt} use a related exchange in which
+Haar invariance supplies the starting phases. Here the exchange
+requires two specific displacements to occur at neighbouring coarse
+counts under the shared dynamics.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+By~\eqref{eq:counts} the normalised shared cost is
+\(\E|MD_N|^p\). Theorem~\ref{thm:separate} gives its limit by
+moment convergence, and Theorem~\ref{thm:limit} gives the optimal
+cost in~\eqref{eq:gap}.
+
+Suppose first that \(M\) is diagonal. In coordinate \(i\) write \(\ell=M_{ii}\).
+Starting from \(z_i=0\), a change in~\eqref{eq:bits} gives
+\(\pm1/2\). At \(z_i=1/2\) we have \(w_i=\ell/2\). A reversal from
+one occurs between \(\ell a_i/2\) and \(\ell/2\), and a reversal
+from zero lies to the right of \(\ell/2\). Both have \(r=0\) and
+send the state to zero. The only other change has \(r=0,q=t=1\)
+and sends the state to \(-1/2\). Reflection with \(a_i\) replaced
+by \(1-a_i\) covers \(-1/2\). Hence every coordinate remains in
+\(\{0,\pm1/2\}\). The columns of \(M\) are orthogonal, so \(MZ_\tau\)
+is a shortest representative of its phase. In particular
+\[
+ \E|MZ_\tau|^p=\E{\left(\sum_i M_{ii}^2 P_i/4\right)}^{p/2}
+ =L_p{(0)}^p
+\]
+since the shared displacement attains the phase lower bound.
+If all possible reading states on a given mesh lie in the open
+cell, the argument applies directly to \(D_b\), even with simultaneous
+reversals. Each fine endpoint is then paired with a nearest coarse
+point, so sharing is exactly optimal on that mesh.
+
+Now suppose that \(M\) is non-diagonal. Some two columns have
+non-zero inner product. Indeed, if \(R=M^\top M\) were diagonal,
+its unique positive definite square root \(M\) would be diagonal.
+Choose \(i\ne j\) with \(R_{ij}\ne0\), ordered so that
+\(M_{jj}\geq M_{ii}\). The principal minor gives
+\(M_{jj}>|M_{ji}|\).
+
+We want to take two signed half steps whose images under \(M\)
+make an acute angle. We must choose their signs so that the second
+jump is still possible after the first.
+For a coordinate \(l\) and sign \(\epsilon\in\{-1,1\}\) put
+\[
+ T_l^\epsilon=\max\{\epsilon{[M(b-a)]}_l:
+ b\in{\{0,1\}}^d,\ b_l=(1+\epsilon)/2\}.
+\]
+Averaging over the other bits shows that each maximum is positive.
+Taking the extrema separately gives
+\(T_j^++T_j^-=\sum_l |M_{jl}|>2|M_{ji}|\).
+Choose \(\epsilon_j\) with \(T_j^{\epsilon_j}>|M_{ji}|\)
+and set \(\epsilon_i=\operatorname{sgn}(R_{ij})\epsilon_j\).
+Thus \(M_{ji}\) controls the width needed for the second jump,
+while \(R_{ij}\) determines the relative signs. The choice works
+even if \(M_{ji}=0\).
+
+To realise the jump \(\epsilon e_l/2\), fix the other bits at a
+maximiser. Require the coarse and first fine readings to agree at
+\((1+\epsilon)/2\) and the second fine reading to reverse it.
+By~\eqref{eq:bits} the interval for this event has length
+\begin{equation}\label{eq:reach}
+ {\bigl[T_l^\epsilon/2-{[\epsilon{(Mz)}_l]}_+\bigr]}_+ .
+\end{equation}
+For sign \(+\) intersect the reversal interval immediately below
+\(w_l\) with \(u<0\). For sign \(-\) intersect the interval immediately
+above \(w_l\) with \(u>0\). Each configuration of the other bits has
+positive probability. Write \(s_i=\epsilon_i e_i\) and \(s_j=\epsilon_j e_j\).
+The routes
+\[
+ 0\longrightarrow s_i/2\longrightarrow v=(s_i+s_j)/2,\qquad
+ 0\longrightarrow u=-s_i/2
+\]
+have positive rates, since for the second jump the loss
+in~\eqref{eq:reach} is at most \(|M_{ji}|/2\). The exponential holding
+times allow each route followed by no further jump up to any fixed
+\(\tau>0\). Thus both \(\pi_v=\Prb(Z_\tau=v)\) and
+\(\pi_u=\Prb(Z_\tau=u)\) are positive.
+
+Return to the mesh. For each \(k\) take equal masses from the
+shared pairs labelled \((K_N,D_N)=(k,v)\) and \((k+s_i,u)\),
+using the smaller of the two masses. Summed over \(k\), the
+amount taken from each class is
+\[
+ \delta_h=\sum_k\min\{\Prb(K_N=k,D_N=v),\Prb(K_N=k+s_i,D_N=u)\}
+ \longrightarrow \min(\pi_v,\pi_u).
+\]
+Indeed, Theorem~\ref{thm:separate} approximates the two arrays by
+\(\pi_v\Prb(K_N=k)\) and \(\pi_u\Prb(K_N=k)\), using the fixed
+shift for the second. Each error in \(\ell^1\) is
+\(O(\sqrt h+|Nh-\tau|)\). Taking minima costs at most the sum of
+these errors, so the same bound holds for
+\(|\delta_h-\min(\pi_v,\pi_u)|\).
+
+The labelled pairs are disjoint, so we can swap their fine
+endpoints for all \(k\) at once. In count coordinates the fine
+endpoints are \(k+v\) and \(k+s_i+u\). After the swap, the
+displacement from \(k\) is \(u+s_i=-u\), of unchanged length
+after applying \(M\). From \(k+s_i\) we obtain \(v-s_i\), with
+\[
+ |Mv|^2-|M(v-s_i)|^2=\epsilon_i\epsilon_j R_{ij}=|R_{ij}|>0 .
+\]
+One length has decreased and the other is unchanged. Hence for
+every \(p\geq1\) the limit in~\eqref{eq:gap} is at least
+\(\min(\pi_v,\pi_u)(|Mv|^p-|M(v-s_i)|^p)>0\).
+\end{proof}
+
+\subsection{A single exchange and the full saving}
+
+With \(N\) fixed, the probability of any change in \(D\) is
+\(O_N(h)\) by~\eqref{eq:rare}, and \(D_N\) is bounded. Both
+costs divided by \(h^p\) then vanish. At a fixed positive terminal
+time we can ask how much of the full saving a single choice
+of \(u,v\) achieves.
+
+\begin{ex}\label{ex:saving}
+Take \(p=2\), \(a={(1/2,1/2)}^\top\), \(\tau=1/2\) and
+\[
+ M=\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix},\qquad
+ |Mz|^2=\{9{(z_1+z_2)}^2+{(z_1-z_2)}^2\}/8 .
+\]
+Reflecting the uniforms about \(1/2\) reflects both chains about \(a\)
+almost surely. Thus the means agree on every mesh and \(m=0\).
+Here \(\theta_1=\theta_2=\theta=(1-\exp(-1/2))/2\).
+
+\begin{samepage}
+If just one entry of \(2z\) is odd, then \(z_1+z_2\) and \(z_1-z_2\)
+are half-integers, giving a minimum squared length of \(5/16\).
+If both entries are odd, the sum and difference are integers
+of opposite parity. The minimum is \(1/8\) at \(z=(1/2,-1/2)\),
+whereas \(z=(1/2,1/2)\) costs \(9/8\). Thus Section~\ref{sec:price}
+gives
+\[
+ L_2{(0)}^2=2\theta(1-\theta)\,5/16+\theta^2/8
+ \simeq 0.10360690 .
+\]
+\end{samepage}
+
+To compute the shared cost, group the reachable states of \(2Z\)
+under coordinate exchange and simultaneous sign reversal. The
+seven classes have representatives, in row order,
+\[
+ (0,0),\ (1,0),\ (2,-1),\ (1,-1),\ (1,1),\ (2,0),\ (2,-2).
+\]
+The rates respect both symmetries. For a row \(y=2z\), put
+\(w=4y_i+2y_j\), \(j\ne i\). In units of \(1/8\) the three
+thresholds in~\eqref{eq:bits} are \(0,w,w-2(2q-1)-(2B_j-1)\).
+For either value of \(B_j\), each unit interval with \(2r-q-t\ne0\)
+adds \(1/16\) to the rate of that change in \(y_i\).
+Let \(A\) be the generator on the classes and \(f\) the column
+of squared lengths. Summing the rates by target class gives
+\[
+ A=\frac1{16}\begin{pmatrix}
+ -16&16&0&0&0&0&0\\
+ 8&-17&1&7&1&0&0\\
+ 0&8&-24&8&0&4&4\\
+ 0&14&2&-18&2&0&0\\
+ 0&16&0&16&-32&0&0\\
+ 12&8&8&0&0&-32&4\\
+ 0&0&16&0&0&8&-24
+ \end{pmatrix},
+ \qquad f=\frac1{16}{(0,5,9,2,18,20,8)}^\top .
+\]
+At time \(1/2\) the shared cost coefficient is the first entry of
+\[
+ \exp(A/2)f=\exp(-1)\sum_{n\geq0}\frac{{(I+A/2)}^n f}{n!}.
+\]
+As \(I+A/2\) is stochastic, the tail after \(n=14\) has
+maximum norm at most \((5/4)\sum_{n>14}1/{n!}\).
+We obtain \(\E|MZ_{1/2}|^2\simeq0.10993541\). Passing from
+sharing to the optimum reduces this coefficient by about \(5.8\%\).
+
+For \(v=(e_1+e_2)/2\), \(u=-e_1/2\) and \(P'=\exp(A/2)\), symmetry
+gives \(\pi_v=P'_{15}/2\simeq0.002353\) and
+\(\pi_u=P'_{12}/4\simeq0.077738\). Since \({(M^\top M)}_{12}=1\),
+the exchange saves one unit of squared length per unit of exchanged
+mass. It accounts for \(0.002353\) of the total reduction \(0.006329\)
+in the squared cost coefficient, to six decimal places.
+\end{ex}

@@ -1,0 +1,111 @@
+\section{Introduction}\label{sec:intro}
+
+For two fixed scalar inputs a common rounding threshold minimises
+the expected cost of the difference between the rounded values
+for any convex loss~\cite[Theorem~1]{wang}. In a feedback system the first
+reading can change the input to the next rounding.
+
+Consider two schemes for the same linear system. Both draw fresh
+thresholds at the start of each block of length \(h\). The coarse
+scheme uses one rounded reading for the whole block. The fine
+scheme takes two half steps, rounding the intermediate state
+with the original thresholds.
+Should the two schemes share thresholds if we want their endpoints
+to be as close as possible?
+
+Suppose the feedback matrix is symmetric positive definite.
+Start both schemes at the same interior equilibrium and let \(h\)
+tend to zero at a fixed positive terminal time. Without observation
+noise, sharing is optimal to leading order among all couplings of
+the terminal laws if and only if the matrix is diagonal in the
+rounding coordinates (Theorem~\ref{thm:gap}). Otherwise there is a
+strict saving for every cost \(|y-x|^p\), \(1\leq p<\infty\).
+In Example~\ref{ex:saving} the means agree on every mesh, yet
+optimal pairing saves about \(5.8\%\) of the leading mean squared
+distance under sharing. Such a pairing may require information
+unavailable to a forward simulation.
+
+With unit feedback towards \(a\in(0,1)\), a reading of one at \(x\)
+moves the state down by \(h(1-a)/2\) in a half step. A threshold
+in the interval just crossed gives a zero on the second reading.
+For \(x\) near \(a\) and small \(h\), the pairs of readings
+\((1,0)\) and \((0,1)\) have probabilities \(h(1-a)/2\) and
+\(ha/2\), respectively. Over a fixed time interval the expected
+number of reversals stays bounded. A single reversal can leave
+the fine endpoint halfway between coarse lattice points, a
+discrepancy of order \(h\) amid fluctuations of order \(\sqrt h\).
+
+In several dimensions a reversal in coordinate \(i\) contributes
+half a lattice step along column \(i\) of the feedback matrix.
+Suppose two such steps make an acute angle. Reversing one shortens
+their sum without changing its value modulo the lattice. How can
+we do this while preserving both terminal laws?
+Section~\ref{sec:efficiency} finds a second pair of endpoints at
+a neighbouring count. Exchanging partners shortens the first
+displacement and reverses the second.
+
+\subsection{What survives observation noise?}
+
+Let \(L_p(c)\) be the limit of the Wasserstein distance divided
+by \(h\) when we observe each endpoint with Gaussian error of
+standard deviation \(ch\). As \(c\) increases, \(L_p(c)\) decreases
+towards the norm of the limiting mean displacement in the same
+units. For \(p>1\) it stays strictly above that bound at every
+finite \(c\). For \(p=1\) it can reach the bound and remain there.
+
+In the scalar example of Table~\ref{tab:scalar} the two tails force
+transport in opposite directions on every finite mesh, however
+much Gaussian noise we add. In the limit a flow around one lattice
+cell carries the entire displacement in one direction as soon as
+\(c\) reaches about \(0.218\). In higher dimensions the answer
+depends on the direction of the mean relative to the lattice.
+At each fixed positive time almost every joint choice of matrix
+and equilibrium has a finite threshold, but every open set contains
+exceptions (Corollary~\ref{cor:typical}).
+
+\subsection{Couplings and scales of comparison}
+
+A fresh reading is conditionally unbiased, as in the floating-point
+analysis of Connolly et al.~\cite[Lemmas~5.1 and~5.2]{connolly}.
+The second fine input already depends on the threshold, so the
+fixed-input argument does not apply. Sixta and
+Rosenthal~\cite[Definition~3.3 and Theorem~4.8]{sixta}
+prove optimality of common random numbers over products of input
+couplings for two copies of the same continuous, coordinatewise
+monotone random function, with independent inputs, initial points
+in the stationary support and finite moments of the order considered.
+For bicausal couplings, Backhoff-Veraguas et
+al.~\cite[Examples~5.4 and~5.5]{backhoff} give two-dimensional
+diffusions for which synchronous driving is suboptimal for a path
+cost. Here the transition rules differ and the terminal coupling is
+unrestricted.
+
+An earlier manuscript by the author~\cite[Lemmas~4.1 and~4.2]{visibility}
+bounds the difference between the two schemes under sharing by
+\(O(h)\) in each fixed \(L^p\). Its Theorem~7.1 also gives
+the vector coefficient of the mean difference, as we explain in
+Section~\ref{sec:chain}. The \(h^{3/4}\) transport limit
+in~\cite[Theorem~3.1]{visibility} compares feedback with a scheme
+that evaluates rounding residuals along a deterministic trajectory.
+The smoothing argument in~\cite[Sections~5.1 and~5.2]{visibility}
+first replaces each block by a single step at a cost of \(O(h)\).
+Here that replacement would erase the difference we want to measure.
+
+Even for a sum of independent fair signs, adding Gaussian noise before
+normalisation can leave a periodic factor in the density
+expansion~\cite[Theorem~7.1]{bobkov}. In the feedback problem the sum
+of the coarse readings determines the probabilities at the next draw.
+Theorem~\ref{thm:separate} replaces the joint law of the count
+and scaled discrepancy by the product of their marginals on the
+original lattice, with a sharp \(O(\sqrt h)\) error in total
+variation (Proposition~\ref{prop:sharp}).
+
+The limit retains the mean displacement and the two laws modulo
+the lattice. In concurrent work on normal approximation for sums
+of independent copies, Gounder and Schmidt prescribe a mean
+displacement on a torus~\cite[Sections~2 and~5]{vector} or a compact
+group~\cite[(4), (13)--(15)]{exactclt}. Their uniform initial phase
+makes the quadratic cost split into the cost at zero mean and the
+squared norm of the mean. Here neither phase is uniform at finite
+\(c\). Section~\ref{sec:lattice} recovers both Euclidean marginals
+and shows how this splitting can fail.

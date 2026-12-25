@@ -1,0 +1,265 @@
+\section{Which directions admit a plateau?}\label{sec:direction}
+
+In dimensions \(d\geq2\) a flow parallel to \(m\) must account
+for every Fourier mode of \(\alpha_c-\beta_c\). A mode perpendicular
+to \(m\) cannot be produced by differentiation in that direction.
+For nearly perpendicular modes, division by a small number competes
+with Gaussian damping. By~\eqref{eq:fourier} the relevant quantities are
+\[
+ S=\Z^d\setminus 2\Z^d,\qquad
+ \xi_k=M^{-\top}k,\qquad
+ q_k=1-\prod_{i:\,k_i\ {\rm odd}}(1-2\theta_i).
+\]
+Only frequencies with at least one odd index occur. Indeed,
+\(q_k=0\) off \(S\) and \(2\min_i\theta_i\leq q_k\leq1\) on \(S\).
+When \(m\ne0\), write \(e=m/|m|\) and call \(m\cdot\xi_k=0\)
+for some \(k\in S\) an \emph{exact resonance}.
+
+\begin{samepage}
+\begin{prop}[Direction criterion]\label{prop:criterion}
+We have \(c_*>0\). For \(m\ne0\), it is finite if and only if
+\begin{equation}\label{eq:criterion}
+ e\cdot\xi_k\ne0\quad(k\in S),\qquad
+ \sup_{k\in S}\frac{\log^+(1/|e\cdot\xi_k|)}{|\xi_k|^2}<\infty ,
+\end{equation}
+where \(\log^+x=\max(0,\log x)\).
+At a given finite \(c\), equality \(L_1(c)=|m|\) requires
+\begin{equation}\label{eq:obstacle}
+ 2\pi|m\cdot\xi_k|\geq q_k\exp(-2\pi^2c^2|\xi_k|^2)
+ \qquad(k\in S).
+\end{equation}
+Even if all these inequalities hold, equality can fail at that \(c\).
+\end{prop}
+\end{samepage}
+
+For \(\omega=M^{-1}e\),~\eqref{eq:criterion} is Bounemoura's
+small-divisor condition with admissible weight \(\phi(t)=t^2\)
+and some finite loss~\cite[Section~2.1, Definitions~1--3 and Lemma~2]{bounemoura}.
+Indeed \(e\cdot\xi_k=\omega\cdot k\), the norms \(|\xi_k|\) and
+\(\max_i|k_i|\) are equivalent and one may divide out common factors
+of two. Here the right-hand side of~\eqref{eq:ray} is fixed.
+We must show that it already forces the small-divisor condition
+and that the solution can be chosen positive with mass \(|m|\).
+
+\begin{proof}
+The case \(m=0\) follows from Theorem~\ref{thm:heat}.
+Otherwise, by~\eqref{eq:ray} and~\eqref{eq:fourier}, equality requires
+a positive measure with
+\begin{equation}\label{eq:coeff}
+ \widehat\nu(0)=|m|,\qquad
+ 2\pi\ri(e\cdot\xi_k)\widehat\nu(k)
+ =q_k\exp(-2\pi^2c^2|\xi_k|^2).
+\end{equation}
+The bound \(|\widehat\nu(k)|\leq |m|\) gives~\eqref{eq:obstacle}.
+Taking logarithms and using the uniform positive lower bound on \(q_k\)
+over \(S\) gives~\eqref{eq:criterion}, since the reciprocal lattice has
+a shortest non-zero vector.
+
+Conversely, under~\eqref{eq:criterion} no non-zero frequency is
+resonant, since one can divide out common factors of two. Set the
+coefficients on \(2\Z^d\setminus\{0\}\) to zero and obtain those
+on \(S\) by
+division in~\eqref{eq:coeff}. For some \(A<\infty\),~\eqref{eq:criterion}
+bounds their moduli by
+\[
+ {(2\pi)}^{-1}\exp\{-(2\pi^2 c^2-A)|\xi_k|^2\}.
+\]
+Once \(2\pi^2 c^2>A\) this majorant is summable. By dominated
+convergence the sum of the moduli falls below \(|m|\) for all
+sufficiently large \(c\). Adding the constant \(|m|\) to the Fourier
+series then gives a strictly positive density relative to \(H\),
+real by conjugate symmetry. Its directional derivative
+satisfies~\eqref{eq:ray}, as one sees by testing first on
+trigonometric polynomials and then on smooth functions.
+
+To rule out \(c=0\), write \(b=M^{-1}m\). Order the points of
+\({\{0,\ldots,n\}}^d\) by their scalar products with \(b\).
+Two successive points have a non-zero difference \(k\) with
+\[
+ |b\cdot k|\leq \frac{n\sum_i|b_i|}{{(n+1)}^d-1}.
+\]
+Dividing out common factors of two gives a vector in \(S\)
+without increasing the left side. Since \(d\geq2\), the right side
+tends to zero, contradicting~\eqref{eq:obstacle} at \(c=0\).
+Continuity gives \(c_*>0\). The counterexample to sufficiency at
+one scale is given in Section~\ref{sec:three}.
+\end{proof}
+
+\begin{cor}[Typical parameters]\label{cor:typical}
+Fix \(d\geq2\) and any prescribed \(\tau>0\). Give
+\(\Omega=\mathrm{Sym}_{++}(d)\times{(0,1)}^d\) its usual topology and
+joint Lebesgue measure in the upper triangular entries of \(M\)
+and the coordinates of \(a\).
+Then \(0<c_*<\infty\) almost everywhere in \(\Omega\).
+Every non-empty open subset contains both an exactly resonant point
+and a point with \(m\ne0\), no exact resonance and \(c_*=\infty\).
+For each fixed \(0\leq C<\infty\) there is an open dense subset
+\(U_C\) on which \(L_1(C)>|m|\). Every non-empty open subset of
+\(\Omega\) contains points with \(C<c_*<\infty\).
+\end{cor}
+
+\begin{proof}
+We first show that \((M,a)\mapsto b=M^{-1}m\) has rank \(d\)
+almost everywhere. This will let us transfer measure and density
+statements from \(b\) to the parameters. We have
+\[
+ b=H_\tau(M)\gamma,\qquad H_\tau(M)=\int_0^\tau \exp(-sM)\sd s,
+ \qquad m\cdot\xi_k=b\cdot k .
+\]
+For each row and each configuration of the other bits, remove the
+zero sets of the two arguments of the positive parts
+in~\eqref{eq:windows}. They are null sets by slicing in \(M_{ii}\),
+since the slopes are \(1-a_i\) and \(a_i\). On each remaining
+realisable sign pattern let \(p_i^\pm\) be the probabilities of the configurations
+for which the respective arguments are positive. With the pattern
+fixed these are polynomials in \(a_{-i}\) alone.
+For each bit configuration the arguments sum to \(M_{ii}>0\),
+so at least one is positive. Hence \(p_i^++p_i^-\geq1\) even when
+the frozen polynomials are evaluated elsewhere in the open cube.
+Within the region
+\[
+ \partial_{M_{jj}}\gamma_i=\ind_{\{i=j\}}d_i,\qquad
+ d_i=\{(1-a_i)p_i^+-a_i p_i^-\}/4 .
+\]
+For the frozen pattern each \(d_i\) has slope at most \(-1/4\)
+in \(a_i\). By slicing in \(a_i\) we may thus exclude a null set of
+\(a\)'s so that no \(d_i\) vanishes for any of the finitely many
+frozen patterns.
+
+Fix a remaining \(a\). In the space of symmetric matrices take a unit
+positive definite direction \(N_0\) away from the switching
+boundaries. The pattern is constant along
+\(M=tN_0\), \(t>0\), and \(\gamma(tN_0,a)=t\gamma(N_0,a)\).
+Differentiating first in the diagonal entries and then evaluating
+on this ray gives the columns
+\[
+ \partial_{M_{jj}} b(tN_0,a)
+ =H_\tau(tN_0)d_j e_j+
+   \bigl(\mathrm D H_\tau(tN_0)[e_j e_j^\top]\bigr)t\,\gamma(N_0,a).
+\]
+As \(t\downarrow0\), \(H_\tau(tN_0)\to\tau I\) and
+\(\mathrm D H_\tau(tN_0)\) stays bounded by the exponential series.
+The determinant of these columns is real analytic for \(t>0\)
+and tends to \(\tau^d\prod_j d_j\ne0\).
+Its zeros on the ray are isolated. Polar integration and Fubini's
+theorem, omitting the null boundaries above, prove that this minor
+is non-zero almost everywhere.
+
+Consequently \((b,M_{\rm off},a)\), where \(M_{\rm off}\) lists the
+strict upper triangle, gives local smooth coordinates on an open
+set of full measure. Every non-empty open parameter set has an image
+under \(b\) containing an open ball. Also the inverse image of a
+Lebesgue null set of \(b\)'s is null, by change of variables in a
+countable cover by these charts.
+
+Fix a ball in \(\R^d\). Its intersection with the slab
+\(|b\cdot k|<\exp(-|k|^2)\) has volume at most
+\(K\exp(-|k|^2)/|k|\). Summing over \(S\) shows that almost every
+\(b\) belongs to only finitely many such slabs. Remove also the
+countably many hyperplanes \(b\cdot k=0\). Pulling back, we have
+almost everywhere, apart from finitely many frequencies,
+\[
+ \log^+(1/|e\cdot\xi_k|)
+ \leq |k|^2+\log^+|m|,\qquad |\xi_k|\geq |k|/\|M\|.
+\]
+Each remaining ratio is finite by non-resonance.
+Proposition~\ref{prop:criterion}
+gives the almost everywhere assertion.
+
+Each open image ball contains a non-zero rational vector with a
+primitive integer normal, which belongs to \(S\). This gives dense
+exact resonance with \(m\ne0\). For fixed \(C\) let \(U_C\) be the
+union over \(k\in S\) of the strict reverse inequalities
+in~\eqref{eq:obstacle} at \(c=C\). All terms are continuous even on the
+discarded boundaries. Hence \(U_C\) is open and contains every
+exact resonance. On \(U_C\), \(L_1(C)>|m|\) and \(c_*>C\)
+by continuity and monotonicity. Intersecting with the full measure
+set above yields the assertion about arbitrarily large finite thresholds.
+
+Finally, for each \(k\in S\) the full zero set
+\(\{(M,a):b\cdot k=0\}\), including the points with \(b=0\),
+is closed and null. By the Baire category theorem the intersection
+of their complements for \(k\in S\) with all \(U_n\), \(n=1,2,\ldots\),
+is dense in \(\Omega\). Its points have non-zero mean and no resonance.
+A finite plateau would persist at every larger integer scale, which
+is impossible there.
+\end{proof}
+
+\subsection{Positivity at a specified scale}\label{sec:positive}
+
+Suppose \(m\ne0\) and there is no resonance. At a specified
+finite \(c\) the question is whether the coefficients
+in~\eqref{eq:coeff} are those of a positive measure. Denote them
+by \(a_k(c)\) for \(k\in S\) and put
+\[
+ P_{n,c}(x)=\sum_{k\in S}a_k(c)
+ \prod_{l=1}^d{\left[1-\frac{|k_l|}{n+1}\right]}_+
+ \exp(2\pi\ri\,\xi_k\cdot x).
+\]
+These polynomials are real and odd since
+\(a_{-k}(c)=-a_k(c)=\overline{a_k(c)}\). We claim that
+\begin{equation}\label{eq:fejer}
+ L_1(c)=|m|\quad\Longleftrightarrow\quad
+ \|P_{n,c}\|_\infty\leq|m|\quad\text{for every }n\geq1 .
+\end{equation}
+In coordinates \(y=M^{-1}x\) the multipliers come from the
+product Fej\'er kernel with factors
+\(\bigl|\sum_{j=0}^n\exp(2\pi\ri j y_l)\bigr|^2/(n+1)\).
+Convolving any solution of~\eqref{eq:ray} with this non-negative
+kernel gives \(|m|+P_{n,c}\geq0\), so oddness gives the bounds
+in~\eqref{eq:fejer}. Conversely, under these bounds the densities
+\(|m|+P_{n,c}\) define positive measures of mass \(|m|\).
+By compactness a subsequence converges weakly. Its limit
+satisfies~\eqref{eq:coeff} at every frequency, hence~\eqref{eq:ray}.
+
+\subsection{Three directions in the plane}\label{sec:three}
+
+Take \(d=2,\ M=I\) and
+\(a={(1/4,(1-x/2)/2)}^\top\) for \(0<x<2\).
+Then \(m=(1-\exp(-\tau)){(1,x)}^\top/8\).
+At \(x=1\) the frequency \((1,-1)\) gives an exact resonance.
+At \(x=\sqrt2\), for any \((r,s)\in\Z^2\setminus\{0\}\),
+\[
+ |r+\sqrt2 s|\,|r-\sqrt2 s|=|r^2-2s^2|\geq1.
+\]
+Thus the absolute divisors are bounded below by a constant times
+\(1/|(r,s)|\), giving \(0<c_*<\infty\).
+
+Even for \(x=\sqrt2\), checking every inequality
+in~\eqref{eq:obstacle} may miss a failure of positivity.
+Take \(\tau=\log 2\) and choose \(c\) so that
+\(\exp(-2\pi^2 c^2)=2/5\). Then \(m={(1,\sqrt2)}^\top/16\).
+For \(k=(r,s)\in S\), put \(n=|k|^2\). The ratio of the right to
+the left side of~\eqref{eq:obstacle} is
+\[
+ R(k)=\frac{8q_k}{\pi|r+\sqrt2s|}{(2/5)}^n .
+\]
+For \(n=1,2\) the maximum is
+\(R(1,-1)=24(1+\sqrt2)/(25\pi)\), strictly between
+\(1/\sqrt2\) and one. For \(n\geq4\), using \(q_k\leq3/4\) and
+the quadratic irrational bound above gives
+\(R(k)\leq(6/\pi)\sqrt{3n}\,{(2/5)}^n<1/5\).
+As \(3\) is not a sum of two integer squares, every mode passes
+the test.
+
+The obstruction comes from the relation between one frequency
+and its double. If \(X\) had law \(\nu/|m|\) in~\eqref{eq:ray},
+the character
+\(\zeta=\exp(-2\pi\ri(1,-1)\cdot X)\) would have
+\(|\E\zeta|=R(1,-1)\) and \(\E\zeta^2=0\) by~\eqref{eq:coeff}.
+Indeed, the doubled frequency has both entries even and a
+non-zero divisor. Rotate \(\zeta\) to make its mean real. Its real
+part then has second moment \(1/2\), smaller than the square of
+its mean. This contradiction proves \(L_1(c)>|m|\).
+
+Finally let \(n_1=1,\ n_{j+1}=10^{3n_j}\) and
+\(x=\sum_{j\geq1}10^{-n_j}\). The unbounded gaps between ones
+make \(x\) irrational. Truncating after term \(j\) gives
+\(p_j/Q_j\) with \(Q_j=10^{n_j}\) and \(p_j\) odd. Thus
+\(k_j=(-p_j,Q_j)\in S\) and
+\[
+ 0<Q_j x-p_j\leq 2Q_j\,10^{-Q_j^3},\qquad |k_j|^2\leq 2Q_j^2.
+\]
+The numerator in~\eqref{eq:criterion} grows at least cubically
+in \(Q_j\), the denominator at most quadratically. Thus \(c_*=\infty\)
+although every divisor is non-zero.

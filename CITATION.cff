@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the author manuscript and the release used for the calculation."
+type: software
+title: "Optimal terminal coupling and resolution limits in stochastic rounding with feedback"
+authors:
+  - family-names: Wu
+    given-names: Fei
+    affiliation: "Independent Researcher, China"
+    orcid: "https://orcid.org/0009-0008-1508-7635"
+    email: wufeii.sjtu@gmail.com
+version: 1.0.0
+date-released: 2026-12-25
+repository-code: "https://github.com/wufei-png/stochastic-rounding-transport"
+url: "https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0"

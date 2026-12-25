@@ -1,0 +1,431 @@
+\section{Separation at the scale of one reading}\label{sec:chain}
+
+A reversal gives information about the coarse reading in that
+block. How much survives in \(K_N\)? In Theorem~\ref{thm:separate}
+we replace the transitions one at a time. Each error depends both
+on the small probability of a change in \(D_b\) and on how well
+later readings smooth out a shift of one count.
+
+Write \(\tv\) for total variation distance (the supremum over events)
+and \(\E_b\) for expectation given the history \(\mathcal F_b\)
+before the draw in block \(b\).
+We give the probability bounds for \(0<Nh\leq T\), with \(T\) fixed.
+Constants may depend on \(T\) and the fixed model parameters.
+
+\subsection{Moment bounds and the mean}
+
+Set the grid spacings to one and take \(x_0=a\), \(R=2\) and
+\(\eta=h/2\) in~\cite[(2.1)--(2.3)]{visibility}. Then \(X_{2b}=F_b\)
+and \(\widehat X_b=C_b\) in the notation of that paper. Its
+Lemmas~4.1 and~4.2 give the maximal bounds below. We include the
+short argument to isolate the conditional probability in~\eqref{eq:rare}.
+
+\begin{lem}\label{lem:mom}
+For every fixed \(q\geq1\),
+\[
+ \Big\|\max_{b\leq N}|C_b-a|\Big\|_q=O(\sqrt h),\qquad
+ \Big\|\max_{b\leq N}|D_b|\Big\|_q=O(1).
+\]
+The first bound holds also for the fine states including half steps.
+Moreover,
+\begin{equation}\label{eq:rare}
+ \Prb(\Delta D\ne0\mid\mathcal F_b)\leq Ch(1+|D_b|).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+The rounding error satisfies \(|Q(x,u)-x|\leq\sqrt d\).
+If the distance to \(a\) is \(r\) before an update of length \(t\),
+it is at most \((1+Ct)r+Ct\) afterwards. Iterating gives a
+deterministic bound on both paths and all readings.
+In the coarse recursion
+\[
+ C_{b+1}-a=(I-hM)(C_b-a)+hM(C_b-Q_c)
+\]
+the last term is a martingale difference bounded by \(Ch\).
+By the maximal Azuma inequality, in each coordinate the probability
+that the absolute partial sum ever exceeds \(x>0\) is at most
+\(2\exp(-x^2/(CNh^2))\). Integrating this bound and applying the
+discrete Gronwall inequality to the summed recursion gives the
+first estimate.
+
+By monotonicity and unbiasedness at fixed inputs, the chance that
+\(Q_c\ne Q_f\) given the past is at most \(\sum_i|C_{b,i}-F_{b,i}|\).
+For the second fine reading the input depends on the threshold,
+but \(|F_{b+1/2}-F_b|\leq Ch\). A change in reading therefore requires
+some \(U_{b,i}\) to lie within \(Ch\) of \(F_{b,i}\) modulo one.
+Together these bounds give~\eqref{eq:rare}.
+If \(R_b\) counts the changes in \(D\) up to block boundary \(b\),
+then \(|D_b|\leq CR_b\) by~\eqref{eq:increment}. Since
+\({(2+r)}^q-{(1+r)}^q\leq C_q{(1+r)}^{q-1}\), we get
+\[
+ \E[{(1+R_{b+1})}^q\mid\mathcal F_b]\leq(1+C_q h){(1+R_b)}^q.
+\]
+Iteration and~\eqref{eq:counts} give the remaining bounds.
+\end{proof}
+
+On meshes with \(Nh=\tau\), the mean coefficient \(m\) follows
+from the weak error expansion in~\cite[Theorem~7.1]{visibility}.
+Take the evaluation loss there to be affine with arbitrary linear
+coefficient \(r\). Independent final rounding preserves its expectation. Both comparison
+schemes \(Y\), whose residuals are evaluated on the deterministic
+trajectory, have mean \(a\). The terminal kink set is empty, so
+the condition in (7.1) there is vacuous. In the notation of~\cite[(7.3)--(7.6)]{visibility},
+\[
+ \omega=4\gamma,\quad I_\tau=4m,\quad \mathcal D=2r^\top m,\qquad
+ r^\top\E(F_N-C_N)=\Xi_{2,h/2}-\Xi_{1,h}
+ =(h/2)\mathcal D+o(h).
+\]
+For \(Nh\to\tau\), put
+\(\Delta_b^m=\E(F_b-C_b)\). The first fine reading has conditional
+mean \(F_b\). In a fixed box about \(a\) inside the open cell,
+the conditional mean of \(Q_f'-Q_f\) is \(-2h\gamma\) up to
+\(O(h|F_b-a|+h^2)\), by~\cite[Section~7.4, (7.14)]{visibility}.
+Indeed, the probabilities of the other bits are Lipschitz in
+the starting state. Outside the box this conditional mean is
+still \(O(h)\) by the reversal estimate. Lemma~\ref{lem:mom}
+bounds the exit probability by \(O(h^2)\) using the fourth moment,
+and gives \(\E|F_b-a|=O(\sqrt h)\). Subtracting the two recursions
+and taking expectations yields
+\[
+ \Delta_{b+1}^m=(I-hM)\Delta_b^m+h^2M\gamma+O(h^{5/2}).
+\]
+Summing gives
+\(\Delta_N^m/h=(I-{(I-hM)}^N)\gamma+O(\sqrt h)\), which proves
+the mean assertion in Theorem~\ref{thm:limit}.
+
+\subsection{The limiting jump kernel}\label{sec:kernel}
+
+To obtain the law of \(D_N\) we need the coarse reading on
+each reversal interval as well as the length of that interval.
+Suppose \(C_b=x\), \(D_b=z\)
+and all three inputs lie in the open cell. In coordinate \(i\)
+write \(u=(U_{b,i}-x_i)/h\) and \(w_i={(Mz)}_i\). With \(B\)
+the vector of first fine readings, the three bits are
+\begin{equation}\label{eq:bits}
+ r=\ind_{\{u<0\}},\qquad q=\ind_{\{u<w_i\}},\qquad
+ t=\ind_{\{u<w_i-{[M(B-a)]}_i/2\}},\qquad B_i=q .
+\end{equation}
+First determine \(q\), then use \(B_i=q\) to determine \(t\).
+To compute the rate of a change confined to coordinate \(i\),
+we integrate over \(u\), holding the other bits fixed across all
+three readings. In the limit these bits \(B_j\), \(j\ne i\), have
+independent Bernoulli laws with parameters \(a_j\). Write
+\(\E_{-i}\) for expectation over them.
+With \(e_i\) the \(i\)th coordinate vector
+and \(\delta_i=(r-(q+t)/2)e_i\), define the pointwise rate operator
+on bounded functions of \(z\in\tfrac12\Z^d\) by
+\begin{equation}\label{eq:generator}
+ \mathcal G f(z)=
+ \sum_{i=1}^d \E_{-i}\int_{\R}\{f(z+\delta_i)-f(z)\}\sd u .
+\end{equation}
+
+Let \(Z\) start at zero and jump at the rates in~\eqref{eq:generator}, with transition
+kernel \(\mathsf P_t\). The integrands vanish outside \(|u|\leq C(1+|z|)\)
+and jumps have length at most one. Thus after \(n\) jumps the total
+rate is bounded by \(C(1+n)\). For the joint process of position and
+jump count the generator applied to \({(1+n)}^q\) is bounded above
+by \(C_q{(1+n)}^q\). Stopping at the
+\(l\)th jump and using Gronwall gives a moment bound independent of
+\(l\) on bounded time intervals. Sending \(l\) to infinity rules out
+explosion and bounds every fixed moment of the maximum of \(|Z|\).
+
+\begin{lem}\label{lem:jump}
+One has \(2Z_\tau\bmod 2\stackrel{\rm law}{=}P\) and \(\E MZ_\tau=m\).
+For \(T_b=\Law(D_{b+1}\mid\mathcal F_b)\),
+\begin{equation}\label{eq:kernel}
+ \sup_{b<N}\E\,\tv\bigl(T_b,\mathsf P_h(D_b,\cdot)\bigr)=O(h^{3/2}).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+A parity change occurs precisely for \(q\ne t\). The intervals
+\(q=1,t=0\) and \(q=0,t=1\) in~\eqref{eq:bits} have lengths
+\(t_i^+/2\) and \(t_i^-/2\). The integration in \(u\) already
+selects the first bit, so neither length carries an additional
+Bernoulli weight. The rates are independent of \(z\). On functions of parity the
+generator therefore describes independent bits flipping at rates
+\(\lambda_i\). Starting from zero, their probabilities of being one
+at time \(\tau\) are the \(\theta_i\) in~\eqref{eq:m}.
+The integrals of \(r-q\) and \((q-t)/2\) give \(-w_i\) and, after
+averaging, \(\gamma_i\). Thus
+\((\E Z_t)'=-M\E Z_t+\gamma\), justified by stopping and the jump
+count bounds. Solving gives the stated mean.
+
+We now bound the error in using these rates for a single block.
+Fix a closed box in the open cell with \(a\) in its interior.
+At \(x\) in this box put \(R=1+|z|\) and suppose first that \(hR\)
+is sufficiently small. Disagreements require hits in
+\(|U_{b,i}-x_i|\leq AhR\), for a fixed sufficiently large \(A\).
+All three inputs and the threshold intervals then lie inside
+the cell. Independence gives probability \(O(h^2R^2)\) for hits
+in two or more coordinates. For a single hit at \(i\) the other bits have
+unnormalised weights \(x_j-AhR\) and \(1-x_j-AhR\).
+Their products differ from the weights at \(a\) by
+\(O(|x-a|+hR)\). Multiplying by the interval width \(2AhR\)
+and including multiple hits bounds the error in replacing \(T_b\)
+by row \(z\) of \(I+h\mathcal G\).
+The same row differs from \(\mathsf P_h(z,\cdot)\) by \(O(h^2R^2)\) in
+total variation. Indeed the initial rate and every possible rate
+after one jump are at most \(CR\), so the probability of two or
+more jumps and the error in linearising the first holding time are
+both of this order. Hence
+\[
+ \tv(T_b,\mathsf P_h(z,\cdot))\leq C\{hR|x-a|+h^2R^2\}.
+\]
+Increasing \(C\) covers larger \(hR\) by the trivial bound one.
+Outside the box use the exit bound in the preceding subsection.
+For the remaining expectation use
+\(\E[R|C_b-a|]\leq\|R\|_2\|C_b-a\|_2=O(\sqrt h)\)
+by Lemma~\ref{lem:mom}. This gives~\eqref{eq:kernel}.
+\end{proof}
+
+\subsection{Smoothing a shift of one count}\label{sec:separate}
+
+In continuous time,
+Socoll and Barbour~\cite[Theorem~3.2, (3.10)--(3.12)]{socoll}
+insert a Poisson jump at a random time and compare path likelihoods
+to bound the distance from an equilibrium law to its unit translate.
+For adjacent initial states, Barbour et al.~\cite[Theorem~3.3, (3.16)--(3.25)]{blx}
+compare likelihoods up to coalescence at the extra jump. See also
+their Lemma~6.2 and Remark~6.4. Here the draw times are fixed. To make two counts
+meet we force one bit in a uniformly chosen block. We compare
+the bit sequences without revealing which block.
+
+Choose \(0<\varepsilon<1/2\) with \(a\) interior to
+\(B_\varepsilon={[\varepsilon,1-\varepsilon]}^d\).
+At time \(b\) let an auxiliary chain move from \(k\) to \(k-Y\)
+using independent bits with parameters
+\[
+ p_b(k)=\operatorname{proj}_{B_\varepsilon}\{a+hM(ba+k)\}.
+\]
+Write \(Q_{b,n}(k,\cdot)\) for its law after \(n\geq0\) steps
+from \(k\) at time \(b\).
+Using the same thresholds, this chain agrees with \(K_b\) until
+the coarse state leaves the box. Projection gives
+\(|p_b(k)-p_b(l)|\leq Ch|k-l|\).
+
+\begin{lem}\label{lem:smooth}
+For \(b+n\leq N\), \(n\geq1\) and any coordinate \(i\),
+\[
+ \tv\bigl(Q_{b,n}(k,\cdot),Q_{b,n}(k+e_i,\cdot)\bigr)
+ \leq C(n^{-1/2}+h\sqrt n)\leq C' n^{-1/2}.
+\]
+\end{lem}
+
+\begin{proof}
+We compare the laws of the next \(n\) bit vectors in two ways.
+First, suppose that along every common history the two vectors of
+conditional parameters in \(B_\varepsilon\) differ by at most \(Ch\).
+The corresponding laws differ by \(O(h\sqrt n)\) in total variation.
+For a change in Bernoulli parameter from \(p\) to \(p'\), the
+likelihood ratio has second moment \(1+{(p'-p)}^2/(p(1-p))\). Conditional independence
+and iteration bound the second moment of the full ratio by
+\({(1+Ch^2)}^n\). The total variation distance is thus at most
+\(\tfrac12\sqrt{{(1+Ch^2)}^n-1}=O(h\sqrt n)\), since \(nh\leq T\).
+This also applies with identical forced bits in both laws, whose factors we omit.
+
+For the second comparison, let \(\mu\) denote the law starting
+at a given count and \(\mu_{t,v}\) the law obtained by forcing
+\(Y_{t,i}=v\in\{0,1\}\). The prefix retains its original law and
+every free bit follows the usual rule at the current count.
+On a given sequence all later likelihood factors cancel because
+the prefixes determine the counts. Let \(p_t^v\) be the conditional probability under \(\mu\)
+of \(Y_{t,i}=v\) given the preceding vectors. Choosing the time
+uniformly in advance and observing only the bit sequence gives
+\[
+ \bar\mu_v=\frac1n\sum_{t=b}^{b+n-1}\mu_{t,v},\qquad
+ \frac{\rd\bar\mu_v}{\rd\mu}-1
+ =\frac1n\sum_{t=b}^{b+n-1}
+ \left(\frac{\ind_{\{Y_{t,i}=v\}}}{p_t^v}-1\right).
+\]
+The summands are martingale differences with second moments at most
+\(\varepsilon^{-1}-1\). Thus \(\tv(\bar\mu_v,\mu)=O(n^{-1/2})\).
+If the time were observed too, testing the selected bit would give
+a distance of at least \(\varepsilon\).
+
+Start the counts at \(k\) and \(k+e_i\). At the same random time
+force bit \(i\) to zero in the first chain and to one in the second.
+For each fixed time modify only the second law, still forcing a one.
+Evaluate the parameters of its free bits at the count minus \(e_i\)
+up to and including that time. This costs \(O(h\sqrt n)\) by the
+first comparison. Both chains can now use identical free bits.
+The extra one subtracts \(e_i\) from the larger count, so
+the counts agree from then on. After averaging over time, undoing the two forced draws
+costs at most a further
+\(O(n^{-1/2})\) in total variation.
+\end{proof}
+
+\begin{thm}[Joint separation]\label{thm:separate}
+Uniformly for \(0<Nh\leq T\) as \(h\downarrow0\), for each fixed
+\(j\in\Z^d\setminus\{0\}\),
+\begin{align}
+ \tv(\Law(K_N+j),\Law(K_N))&\asymp_j N^{-1/2},\label{eq:shift}\\
+ \tv\bigl(\Law(K_N,D_N),\Law(K_N)\otimes\Law(Z_{Nh})\bigr)
+ &=O(h\sqrt N).\label{eq:separate}
+\end{align}
+The distance in~\eqref{eq:shift} is \(O_j(\sqrt h)\) if \(Nh\)
+is bounded away from zero. The bound in~\eqref{eq:separate}
+gives \(O(\sqrt h)\) without that restriction and holds also with
+\(\Law(D_N)\) in the product. Under~\eqref{eq:regime}, \(D_N\)
+converges in total variation to \(Z_\tau\) with convergence of all
+fixed positive moments.
+\end{thm}
+
+\begin{proof}
+For~\eqref{eq:shift} work first with the auxiliary count. Its terminal
+translate by \(e_i\) has the law obtained by starting at \(e_i\) and
+evaluating the parameters at the current count minus \(e_i\) throughout.
+Restoring the ordinary parameters costs \(O(h\sqrt N)\) by the first
+comparison in Lemma~\ref{lem:smooth}. Removing the initial shift
+costs \(O(N^{-1/2})\) by that lemma. Telescope over unit shifts and
+use the \(O(h^2)\) exit probability to return to the true count.
+The sum is \(O_j(N^{-1/2})\) since \(Nh\leq T\).
+
+For the lower bound put \(S_b=K_b+ba\). By~\eqref{eq:counts},
+\[
+ S_{b+1}=(I-hM)S_b+C_b-Q_c,\qquad \E|S_N|^2\leq Nd/4 .
+\]
+Indeed \(I-hM\) is a contraction for small \(h\) and the innovation
+is conditionally centred with variance at most \(1/4\) per coordinate.
+A ball of radius \(\sqrt{Nd}\) about \(-Na\) therefore contains at
+least three quarters of the count mass. Translating by \(rj\) with
+\(r=\lceil 3\sqrt{Nd}/|j|\rceil\) separates this ball from its
+translate. The distance for \(rj\) is at least \(1/2\) and at most
+\(r\) times the distance for \(j\).
+
+For~\eqref{eq:separate} compare the true pair with the independent
+evolution of the auxiliary count and \(Z\) sampled at times \(bh\).
+Telescope the terminal laws by using the true transitions up to
+time \(b\) and the product transitions thereafter. Two consecutive
+terms differ only in the transition out of the true state at \(b\),
+followed by \(n=N-b-1\) product transitions.
+
+On \(C_b\in B_\varepsilon\) the auxiliary count already has the
+correct conditional transition law. We first remove its dependence
+on the new discrepancy, keeping both conditional marginals.
+Write \((Y,D')=(Q_c,D_{b+1})\). Given \(\mathcal F_b\), draw
+\(\widetilde Y\) with the conditional law of \(Y\), independently
+of the pair \((Y,D')\). For a terminal event let \(f(y,z)\in[0,1]\)
+be its probability after the remaining product transitions
+started from \((K_b-y,z)\).
+For fixed \(z\) its oscillation over bit vectors \(y\) is at most
+\(C/\sqrt{n+1}\) by Lemma~\ref{lem:smooth} and the triangle inequality,
+using the bound one for \(n=0\). The difference
+\(f(Y,D_b)-f(\widetilde Y,D_b)\) has conditional mean zero.
+Subtracting it before taking absolute values leaves a contribution
+only on blocks where \(D_b\) changes. Indeed,
+\begin{align*}
+ &\E_b[f(Y,D')-f(\widetilde Y,D')]\\
+ &\quad=\E_b\bigl[\ind_{\{D'\ne D_b\}}
+ \{f(Y,D')-f(\widetilde Y,D')-f(Y,D_b)+f(\widetilde Y,D_b)\}\bigr].
+\end{align*}
+The absolute value is at most
+\(2C\Prb(D'\ne D_b\mid\mathcal F_b)/\sqrt{n+1}\).
+This calculation also accounts for the bias in the coarse reading
+conditional on no jump.
+
+It remains to replace \(T_b\) by \(\mathsf P_h(D_b,\cdot)\), at the cost
+in~\eqref{eq:kernel}. Outside the box use the bound one.
+Taking expectations and summing over blocks, we use~\eqref{eq:rare}
+and Lemma~\ref{lem:mom} to bound the distance to the product by
+\[
+ C\sum_{b=0}^{N-1}\left(\frac{h}{\sqrt{N-b}}+h^{3/2}+h^2\right)
+ =O(h\sqrt N).
+\]
+Here \(Nh\leq T\). The auxiliary count law differs from the true one
+by \(O(h^2)\). Projection onto the second coordinate and the triangle
+inequality allow \(\Law(D_N)\) in the product at the same order.
+The chance of a jump between \(Nh\) and \(\tau\) is
+\(O(|Nh-\tau|)\) by the rate and moment bounds. Higher moments in
+Lemma~\ref{lem:mom} give uniform integrability, proving the assertions.
+\end{proof}
+
+The time in~\eqref{eq:separate} matters. Replacing \(Z_{Nh}\)
+by \(Z_\tau\) costs an additional \(O(|Nh-\tau|)\).
+Indeed, in dimension one with \(M=1\) the probability of odd parity
+at time \(t\) is \((1-\exp(-t))/2\). Its derivative at \(\tau\)
+is positive, so if \(|Nh-\tau|/\sqrt h\to\infty\), the time error
+alone dominates the bound at the mesh time.
+
+\subsection{How much dependence remains?}\label{sec:sharp}
+
+The order \(h\sqrt N\) in~\eqref{eq:separate} cannot in general
+be improved by changing the law of the independent discrepancy.
+In the next example a coarse reading of one tends to increase
+\(D_b\) and decrease the count. We test how much of this negative
+correlation remains at the terminal time.
+
+\begin{prop}\label{prop:sharp}
+Let \(d=1\), \(M=1\), \(a=1/2\) and \(0<Nh\leq1/2\).
+For any law \(\rho\) on \(\R\),
+\[
+ \tv\bigl(\Law(K_N,D_N),\Law(K_N)\otimes\rho\bigr)
+ \geq \frac{3Nh}{512\sqrt{2N}} .
+\]
+In particular, at \(Nh=1/2\) the lower bound is \(3\sqrt h/1024\).
+\end{prop}
+
+\begin{proof}
+Write \(S_b=K_b+b/2\), so \(C_b=1/2+hS_b\). All inputs remain
+in \([1/4,3/4]\), since either chain moves at speed \(1/2\) in
+the cell. Put \(r=Q_c\), so \(S_{b+1}=S_b+1/2-r\), and let
+\(\delta=D_{b+1}-D_b\).
+As the threshold increases, the average fine reading takes the
+values \(1,1/2,0\), changing at \(F_b-h/4\) and \(F_b+h/4\).
+If \(D_b=0\) only the middle interval changes the discrepancy.
+If \(D_b=1/2\), both points exceed \(C_b\), so
+\(\delta\in\{0,-1/2,-1\}\). Reflection covers \(D_b=-1/2\).
+Thus \(D_b\in\{0,\pm1/2\}\) throughout. The average fine reading has conditional
+mean \(F_b\), and on the middle interval \(|\delta|=1/2\). Hence
+\[
+ \E_b\delta=-hD_b,\qquad
+ \E_b[(r-C_b)\delta]\geq\tfrac14\E_b|\delta|\geq h/16 ,
+\]
+since \(\delta\geq0\) for \(r=1\) and \(\delta\leq0\) for \(r=0\).
+
+Use the bounded test function
+\(\psi(s)=\max\{-1,\min\{1,s/(2\sqrt{2N})\}\}\).
+Run the coarse chain from both possible next values
+\(S_b\pm1/2\) with the same future uniforms, giving endpoints
+\(S_N^\pm\). Put \(B_b=\E_b[\psi(S_N^+)-\psi(S_N^-)]\).
+While the gap is one the reading probabilities differ by \(h\).
+A threshold between them closes the gap permanently and any other
+threshold leaves it unchanged. Thus it survives with probability
+\({(1-h)}^{N-b-1}\geq1/2\). Also
+\(\Prb(|S_N|>\sqrt{2N})\leq1/8\) by the second moment bound above.
+The actual endpoint is one of the two and the other is at most
+one unit away. Thus with probability at least \(3/8\) the gap
+survives and both endpoints lie in the linear part of \(\psi\).
+Consequently \(\E B_b\geq3/(16\sqrt{2N})\).
+
+Given the past, the pair \((r,\eta_b)\), where \(\eta_b=\delta+hD_b\),
+is independent of \((S_N^+,S_N^-)\). Since \(\E_b\eta_b=0\) and
+\(\psi(S_N)=\psi(S_N^+)-r\{\psi(S_N^+)-\psi(S_N^-)\}\),
+\[
+ \E_b[\eta_b\psi(S_N)]
+ =-B_b\E_b[(r-C_b)\delta]\leq-hB_b/16 .
+\]
+Since \(D_{b+1}=(1-h)D_b+\eta_b\), summing gives
+\[
+ -\E[D_N\psi(S_N)]\geq
+ \frac h{16}\sum_{b=0}^{N-1}{(1-h)}^{N-b-1}\E B_b
+ \geq \frac{3Nh}{512\sqrt{2N}} .
+\]
+The test \(\psi(k+N/2)\operatorname{sgn}(z)/2\) has oscillation
+at most one and equals \(D_N\psi(S_N)\) on the joint law.
+Its integral under every stated product vanishes by symmetry of
+\(S_N\) under reflection of the uniforms. This proves the bound.
+\end{proof}
+
+At \(Nh=1/2\) the joint error is therefore of order \(\sqrt h\)
+even for \(\rho=\Law(D_N)\). The normalised distance converges faster.
+The parity of \(2D_b\) flips with conditional
+probability \(h/2\). Since \(|D_N|\leq1/2\), sharing pairs each
+fine endpoint with a nearest coarse point. Hence
+\[
+ \frac{W_{p,h}(0)}h=\frac12{\Prb(D_N\ne0)}^{1/p}
+ =\frac12{\left(\frac{1-{(1-h)}^N}{2}\right)}^{1/p}.
+\]
+At \(Nh=1/2\) this is \(L_p(0)+O(h)\) by~\eqref{eq:m} and
+Section~\ref{sec:price}.

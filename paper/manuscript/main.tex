@@ -1,0 +1,88 @@
+% Author manuscript. Keep pdfTeX timestamps and path-dependent IDs out of the PDF.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\RequirePackage{fix-cm}
+\documentclass[jap,press]{apt}
+\firstpage{1}
+\usepackage{lineno}
+\linenumbers{}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{154C69}
+\usepackage[colorlinks=true,allcolors=inkblue]{hyperref}
+\usepackage{etoolbox}
+% The supplied example requests MSC 2020. The class prints 2010 literally.
+\patchcmd{\ams}{2010}{2020}{}{}
+\patchcmd{\ams}{2010}{2020}{}{}
+\authornames{Fei Wu}
+\shorttitle{Optimal coupling in stochastic rounding}
+\hypersetup{
+  pdftitle={Optimal terminal coupling and resolution limits in stochastic rounding with feedback},
+  pdfauthor={Fei Wu},
+  pdfkeywords={Stochastic rounding, common random numbers, Wasserstein distance, optimal coupling, Gaussian smoothing}
+}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\E}{\kE}
+\newcommand{\Prb}{\kP}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+
+\begin{document}
+\raggedbottom{}
+\title{Optimal terminal coupling and resolution limits\\in stochastic rounding with feedback}
+% Leave the publisher volume and dates blank in the author manuscript.
+\thispagestyle{plain}
+
+\authorone[Independent Researcher, China]{Fei Wu}
+\footnoteone{ORCID~\href{https://orcid.org/0009-0008-1508-7635}{0009-0008-1508-7635}\newline
+  Email address: \href{mailto:wufeii.sjtu@gmail.com}{wufeii.sjtu@gmail.com}}
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/model}
+\input{sections/chain}
+\input{sections/lattice}
+\input{sections/efficiency}
+\input{sections/heat}
+\input{sections/circle}
+\input{sections/direction}
+
+\section*{A note on the use of AI}
+
+I used \href{https://openai.com/codex/}{OpenAI Codex} (GPT-6 family,
+20--25 December 2026) to investigate when sharing thresholds is optimal
+and when observation noise hides all but the difference in means.
+Working from the rounding rules and draft proofs, Codex helped
+derive the jump rates and construct the exchange in
+Section~\ref{sec:efficiency}. It also helped draft and revise the
+text, check the cited papers and write code to reproduce the examples.
+I had permission to use the drafts,
+internal reviews and excerpts from the literature with Codex.
+
+An internal review of the second draft with Codex yielded the lower
+bound for the joint total variation distance. In a symmetric scalar
+example, a bounded test function showed that~\eqref{eq:separate} has
+sharp order at one terminal time. Codex helped extend the argument
+to a range of times and any independent replacement for
+the discrepancy (Proposition~\ref{prop:sharp}). Exact enumeration on
+fifteen meshes confirmed the mixed moments used in the proof.
+
+\section*{Code and data availability}
+\noindent The Python scripts and results for the examples and
+Table~\ref{tab:scalar} are available at\newline
+{\small\url{https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0}}.
+
+\fund{}
+This research received no specific grant from any funding agency
+in the public, commercial or not-for-profit sectors.
+
+\competing{}
+The author declares no competing interests.
+
+\bibliographystyle{APT}
+\bibliography{references}
+\end{document}
