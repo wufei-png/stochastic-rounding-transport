@@ -5,10 +5,10 @@ title: "Optimal terminal coupling and resolution limits in stochastic rounding w
 authors:
   - family-names: Wu
     given-names: Fei
-    affiliation: "Independent Researcher, China"
+    affiliation: "Shanghai Jiao Tong University, China"
     orcid: "https://orcid.org/0009-0008-1508-7635"
     email: wufeii.sjtu@gmail.com
-version: 1.0.0
-date-released: 2026-12-25
+version: 1.0.1
+date-released: 2026-12-26
 repository-code: "https://github.com/wufei-png/stochastic-rounding-transport"
-url: "https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0"
+url: "https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.1"

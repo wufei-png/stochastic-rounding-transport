@@ -2,9 +2,13 @@
 
 [PDF](Optimal-terminal-coupling-and-resolution-limits-in-stochastic-rounding-with-feedback.pdf) · [Abstract](abstract.txt) · [LaTeX](manuscript/main.tex) · [Bibliography](manuscript/references.bib)
 
-Fei Wu · Independent Researcher, China · [ORCID](https://orcid.org/0009-0008-1508-7635) · [wufeii.sjtu@gmail.com](mailto:wufeii.sjtu@gmail.com)
+Fei Wu · Shanghai Jiao Tong University, China · [ORCID](https://orcid.org/0009-0008-1508-7635) · [wufeii.sjtu@gmail.com](mailto:wufeii.sjtu@gmail.com)
 
-The PDF is the author's manuscript. Page 24 describes the use of OpenAI Codex in the research, writing and example calculations. Page 25 links to [v1.0.0](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0).
+The PDF is the author's manuscript. Page 24 describes the use of OpenAI Codex in the research, writing and example calculations. Page 25 contains the acknowledgements and links to [v1.0.1](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.1).
+
+## Acknowledgements
+
+I thank members of the research group at Shanghai Jiao Tong University for helpful discussions and access to computing resources.
 
 ## Rebuild the PDF
 

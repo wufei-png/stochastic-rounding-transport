@@ -1,8 +1,8 @@
 # Optimal terminal coupling and resolution limits in stochastic rounding with feedback
 
-[Fei Wu](https://orcid.org/0009-0008-1508-7635) · Independent Researcher, China · [Email](mailto:wufeii.sjtu@gmail.com)
+[Fei Wu](https://orcid.org/0009-0008-1508-7635) · Shanghai Jiao Tong University, China · [Email](mailto:wufeii.sjtu@gmail.com)
 
-[Paper (25 pages)](paper/Optimal-terminal-coupling-and-resolution-limits-in-stochastic-rounding-with-feedback.pdf) · [Author source](paper/manuscript/main.tex) · [Table 1](results/table-1.csv) · [Methods](reproduce/README.md) · [Release v1.0.0](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0)
+[Paper (25 pages)](paper/Optimal-terminal-coupling-and-resolution-limits-in-stochastic-rounding-with-feedback.pdf) · [Author source](paper/manuscript/main.tex) · [Table 1](results/table-1.csv) · [Methods](reproduce/README.md) · [Release v1.0.1](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.1)
 
 A coarse step reads the state once. Two half steps read it twice, reusing the first thresholds at the midpoint. Sharing these thresholds across the two simulations gives a natural pairing. Can we save cost by changing partners after the last step?
 
@@ -48,15 +48,19 @@ Now hold $c$ fixed and refine the mesh. At and above the threshold of approximat
 
 ## Cite and verify
 
-Fei Wu (2026). *Optimal terminal coupling and resolution limits in stochastic rounding with feedback*. Author manuscript and reproducibility materials, [v1.0.0](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0).
+Fei Wu (2026). *Optimal terminal coupling and resolution limits in stochastic rounding with feedback*. Author manuscript and reproducibility materials, [v1.0.1](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.1).
 
-The [earlier paper](https://github.com/wufei-png/stochastic-rounding-feedback) bounds the difference under shared draws. This paper optimises over terminal pairings at the scale of that bound.
+The [earlier paper](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2) bounds the difference under shared draws. This paper optimises over terminal pairings at the scale of that bound.
+
+[BibTeX for the paper](CITATION.bib) · [Software citation](CITATION.cff) · [First release](https://github.com/wufei-png/stochastic-rounding-transport/releases/tag/v1.0.0)
+
+In v1.0.1 the manuscript lists Shanghai Jiao Tong University, China, acknowledges the research group's help and cites the [26 December edition of reference 19](https://github.com/wufei-png/stochastic-rounding-feedback/releases/tag/v1.1.2). The mathematical text, code, figures and numerical results are unchanged.
 
 The release contains a checksum file for the downloads. In a Git checkout with OpenSSH and a recent Git, verify the signed tag and commit using a trusted copy of the author's public key.
 
 ```sh
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.0.0
-git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit 'v1.0.0^{commit}'
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-tag v1.0.1
+git -c gpg.ssh.allowedSignersFile="$PWD/reproduce/allowed_signers" verify-commit 'v1.0.1^{commit}'
 ```
 
 Check the [signing key](https://github.com/wufei-png) independently before trusting a file from the download. The Ed25519 fingerprint is `SHA256:HwYAdDENGV99kxXntC7NXzysw+alqqjNCSUrQOK/5JA`.
